@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex 知らないと損する神機能 — 1枚資料（AIエージェント/Kawaru）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ===== セマンティックトークン（テーマはこの :root 値だけ差し替え）===== */
+  :root{
+    --brand:#1C3461; --brand-deep:#16284A; --brand-soft:rgba(28,52,97,.08); --brand-line:rgba(28,52,97,.22);
+    --accent:#5BBCD4; --accent-deep:#2C7A93; --accent-soft:rgba(91,188,212,.16);
+    --bg:#F7FAFC; --paper:#FFFFFF; --ink:#1C3461; --ink-mid:#4A6080; --ink-sub:#8098B4; --line:rgba(28,52,97,.12);
+    --head:'Noto Sans JP';
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;line-height:1.7;}
+  .doc{max-width:880px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(0,0,0,.10);overflow:hidden;}
+  /* hero */
+  .hero{position:relative;background:linear-gradient(160deg,var(--brand-soft) 0%,var(--bg) 70%);padding:50px 52px 44px;border-bottom:3px solid var(--brand-line);overflow:hidden;}
+  .hero .coin{position:absolute;width:160px;height:160px;border-radius:50%;background:var(--accent);opacity:.15;top:-52px;right:-36px;}
+  .hero .chan{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .hero .chan img{width:50px;height:50px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.16);}
+  .hero .chan b{font-family:var(--head);font-weight:900;color:var(--brand-deep);font-size:17px;}
+  .hero .chan b small{display:block;font-size:11px;color:var(--ink-mid);font-weight:500;letter-spacing:.4px;}
+  .eyebrow{font-family:var(--head);font-weight:900;color:var(--brand-deep);letter-spacing:2px;font-size:13px;display:inline-flex;align-items:center;gap:9px;margin-bottom:12px;}
+  .eyebrow::before{content:'▸';background:var(--accent);color:var(--ink);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;}
+  h1{font-family:var(--head);font-weight:900;font-size:40px;line-height:1.25;color:var(--ink);}
+  h1 .hl{color:var(--brand-deep);}
+  .hero p.sub{font-size:18px;color:var(--ink-mid);font-weight:700;margin-top:14px;max-width:660px;}
+  .meta{margin-top:20px;display:flex;gap:9px;flex-wrap:wrap;}
+  .meta span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:6px 15px;font-size:13px;font-weight:700;color:var(--ink-mid);}
+  .meta span.k{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);}
+  /* toc */
+  .tocbar{background:var(--brand-soft);border-bottom:1px solid var(--line);padding:16px 52px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tocbar a{font-size:13px;font-weight:700;color:var(--brand-deep);text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 13px;}
+  .tocbar a:hover{border-color:var(--brand);}
+  /* section */
+  section{padding:40px 52px;border-bottom:1px solid var(--line);}
+  .sec-h{display:flex;align-items:center;gap:13px;margin-bottom:22px;}
+  .sec-h .no{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 var(--accent-deep);}
+  .sec-h h2{font-family:var(--head);font-weight:900;font-size:25px;color:var(--ink);}
+  p.body{font-size:16px;color:var(--ink);margin-bottom:12px;}
+  p.note{font-size:13px;color:var(--ink-mid);} .hl{color:var(--brand-deep);font-weight:700;} .hl-a{color:var(--accent-deep);font-weight:700;}
+  .lead{font-size:17px;color:var(--ink-mid);font-weight:700;}
+  /* TL;DR */
+  .tldr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;}
+  .tldr .t{background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 15px;}
+  .tldr .t .k{font-family:var(--head);font-weight:900;color:var(--ink);font-size:13px;margin-bottom:6px;}
+  .tldr .t p{font-size:14px;font-weight:700;color:var(--ink);line-height:1.5;}
+  /* lists */
+  .bullets{list-style:none;} .bullets li{font-size:16px;font-weight:700;color:var(--ink);padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line);}
+  .bullets li::before{content:'';position:absolute;left:2px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:var(--accent);}
+  .checks{list-style:none;} .checks li{font-size:15px;color:var(--ink);padding:7px 0 7px 26px;position:relative;}
+  .checks li::before{content:'✔';position:absolute;left:2px;color:var(--brand);font-weight:900;}
+  /* 2-col */
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;}
+  /* flow */
+  .flow{display:flex;align-items:stretch;gap:0;}
+  .flow .step{flex:1;background:var(--bg);border:1.5px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;padding:13px 9px;text-align:center;}
+  .flow .step .t{font-family:var(--head);font-weight:900;font-size:14px;color:var(--ink);margin-bottom:4px;}
+  .flow .step .d{font-size:11px;color:var(--ink-mid);line-height:1.4;}
+  .flow .arrow{display:flex;align-items:center;color:var(--accent);font-size:20px;font-weight:900;padding:0 4px;}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .stat{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:18px;text-align:center;}
+  .stat .n{font-family:var(--head);font-size:36px;font-weight:900;color:var(--brand-deep);line-height:1;} .stat .n small{font-size:16px;}
+  .stat .u{font-size:12px;color:var(--ink-mid);margin-top:4px;} .stat .l{font-size:13px;font-weight:700;color:var(--ink);margin-top:6px;}
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .cards .c{background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:18px 15px;text-align:center;}
+  .cards .c.accent{border-color:var(--brand);border-width:2px;background:var(--paper);}
+  .cards .c .pin{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;box-shadow:0 2px 0 var(--accent-deep);}
+  .cards .c h3{font-family:var(--head);font-weight:900;font-size:16px;color:var(--ink);margin-bottom:6px;} .cards .c p{font-size:13px;color:var(--ink-mid);line-height:1.55;}
+  .cards .c .mark{font-size:11px;font-weight:700;color:var(--brand-deep);margin-top:7px;}
+  /* before/after */
+  .ba{display:flex;align-items:stretch;gap:14px;}
+  .ba .panel{flex:1;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:18px;}
+  .ba .panel.after{border-color:var(--brand);border-width:2px;background:var(--paper);}
+  .ba .panel .tag{font-family:var(--head);font-weight:900;font-size:12px;border-radius:999px;padding:3px 11px;display:inline-block;margin-bottom:9px;}
+  .ba .panel.before .tag{background:var(--line);color:var(--ink-mid);} .ba .panel.after .tag{background:var(--brand);color:#fff;}
+  .ba .panel ul{list-style:none;} .ba .panel li{font-size:14px;color:var(--ink);padding:5px 0 5px 20px;position:relative;}
+  .ba .panel.before li::before{content:'×';position:absolute;left:0;color:var(--ink-sub);font-weight:900;}
+  .ba .panel.after li::before{content:'○';position:absolute;left:0;color:var(--brand);font-weight:900;}
+  .ba .mid{display:flex;align-items:center;color:var(--accent);font-size:26px;font-weight:900;}
+  /* table */
+  table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px;}
+  table.cmp th,table.cmp td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);}
+  table.cmp thead th{background:var(--ink);color:#fff;font-family:var(--head);font-weight:700;}
+  table.cmp thead th:first-child{background:var(--brand-deep);}
+  table.cmp tbody tr:last-child td{border-bottom:none;} table.cmp td:first-child{font-weight:700;}
+  table.cmp .yes{color:var(--brand-deep);font-weight:900;} table.cmp .no{color:var(--ink-mid);}
+  /* feature grid */
+  .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+  .feat .f{background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:13px;text-align:center;}
+  .feat .f .ic{width:34px;height:34px;border-radius:9px;background:var(--brand-soft);color:var(--brand-deep);font-family:var(--head);font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 7px;}
+  .feat .f b{font-size:13px;color:var(--ink);display:block;} .feat .f span{font-size:11px;color:var(--ink-mid);}
+  /* map */
+  .map{list-style:none;} .map li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--ink);padding:11px 14px;margin-bottom:9px;background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:11px;}
+  .map li .q{flex:1;} .map li .ar{color:var(--accent);font-weight:900;} .map li .a{flex:1.3;color:var(--brand-deep);font-weight:700;}
+  /* steps */
+  .steps{list-style:none;} .steps li{font-size:15px;font-weight:600;color:var(--ink);padding:11px 14px 11px 50px;position:relative;margin-bottom:9px;background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:11px;}
+  .steps li .n{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:27px;height:27px;background:var(--accent);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:900;font-size:13px;box-shadow:0 2px 0 var(--accent-deep);}
+  /* cycle */
+  .cycle{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .cycle .node{width:120px;height:120px;border-radius:50%;background:var(--brand-soft);border:2px solid var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;}
+  .cycle .node b{font-family:var(--head);font-size:14px;color:var(--brand-deep);} .cycle .node span{font-size:10.5px;color:var(--ink-mid);}
+  .cycle .ar{color:var(--accent);font-size:22px;font-weight:900;}
+  /* timeline */
+  .timeline .row{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);}
+  .timeline .tbadge{flex-shrink:0;background:var(--brand);color:#fff;font-family:var(--head);font-weight:900;border-radius:7px;padding:5px 12px;font-size:13px;min-width:84px;text-align:center;}
+  .timeline .row b{font-family:var(--head);font-size:15px;color:var(--ink);} .timeline .row p{font-size:13px;color:var(--ink-mid);margin-top:2px;}
+  /* footer */
+  footer{background:var(--ink);color:#EBEBE7;padding:36px 52px;}
+  footer .frow{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;}
+  footer .lg{display:flex;align-items:center;gap:11px;} footer .lg img{width:44px;height:44px;border-radius:50%;}
+  footer .lg b{font-family:var(--head);font-weight:900;color:#fff;font-size:15px;} footer .lg b small{display:block;font-size:11px;color:#9C9C96;font-weight:500;}
+  footer .cta{background:var(--accent);color:var(--ink);border-radius:999px;padding:11px 24px;font-family:var(--head);font-weight:900;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;}
+  footer .src{font-size:12px;color:#9C9C96;margin-top:16px;line-height:1.8;} footer .src a{color:var(--accent);text-decoration:none;}
+  .secsub{font-family:var(--head);font-weight:900;font-size:15px;color:var(--ink);margin:18px 0 10px;}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:0.93em;}
+</style>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="kawaru-logo" viewBox="0 0 406 93">
+    <rect x="6.67572e-06" y="13.4815" width="7.93029" height="74.5447" fill="currentColor"/>
+    <path d="M18.2397 52.7235L24.2772 47.5817L57.8911 88.0582L48.3318 88.0582L18.2397 52.7235Z" fill="#5BBCD4"/>
+    <path d="M34.8933 49.5514L40.9308 44.4096L77.2278 88.0366L67.4075 88.0262L34.8933 49.5514Z" fill="#5BBCD4"/>
+    <rect x="57.1908" y="2.92276" width="7.93029" height="83.5485" transform="rotate(42.3764 57.1908 2.92276)" fill="currentColor"/>
+    <rect x="59.4772" width="7.93029" height="22.2048" fill="currentColor"/>
+    <rect x="44.4096" y="7.9303" width="7.93029" height="22.9978" transform="rotate(-90 44.4096 7.9303)" fill="currentColor"/>
+    <path d="M110.882 61.3999L110.204 47.3281L135.413 20.7649H148.958L126.233 45.2211L119.46 52.4451L110.882 61.3999ZM99.9703 73.4399V20.7649H112.086V73.4399H99.9703ZM136.015 73.4399L117.278 50.4886L125.254 41.8349L150.237 73.4399H136.015ZM181.053 73.4399V65.5386L180.301 63.8079V49.6609C180.301 47.1525 179.523 45.196 177.968 43.7914C176.463 42.3867 174.13 41.6844 170.97 41.6844C168.813 41.6844 166.681 42.0355 164.574 42.7379C162.517 43.39 160.761 44.293 159.306 45.4469L155.092 37.2446C157.299 35.6895 159.958 34.4855 163.069 33.6326C166.179 32.7798 169.339 32.3534 172.55 32.3534C178.721 32.3534 183.512 33.8082 186.923 36.7179C190.334 39.6275 192.04 44.1676 192.04 50.3381V73.4399H181.053ZM168.712 74.0419C165.552 74.0419 162.843 73.5151 160.585 72.4616C158.328 71.358 156.597 69.878 155.393 68.0219C154.189 66.1657 153.587 64.0838 153.587 61.7761C153.587 59.3681 154.164 57.2611 155.318 55.4551C156.522 53.6491 158.403 52.2445 160.962 51.2411C163.52 50.1876 166.856 49.6609 170.97 49.6609H181.731V56.5086H172.249C169.49 56.5086 167.584 56.9601 166.53 57.8631C165.527 58.7661 165.025 59.8949 165.025 61.2494C165.025 62.7544 165.602 63.9584 166.756 64.8614C167.96 65.7142 169.59 66.1406 171.647 66.1406C173.604 66.1406 175.359 65.6891 176.915 64.7861C178.47 63.833 179.599 62.4534 180.301 60.6474L182.107 66.0654C181.254 68.674 179.699 70.6556 177.441 72.0101C175.184 73.3646 172.274 74.0419 168.712 74.0419ZM213.443 73.4399L198.844 32.9554H209.906L222.021 67.7961H216.754L229.396 32.9554H239.329L251.594 67.7961H246.327L258.818 32.9554H269.203L254.529 73.4399H243.166L232.406 43.5656H235.867L224.73 73.4399H213.443ZM300.427 73.4399V65.5386L299.675 63.8079V49.6609C299.675 47.1525 298.897 45.196 297.342 43.7914C295.837 42.3867 293.504 41.6844 290.344 41.6844C288.187 41.6844 286.055 42.0355 283.948 42.7379C281.891 43.39 280.135 44.293 278.68 45.4469L274.466 37.2446C276.674 35.6895 279.332 34.4855 282.443 33.6326C285.553 32.7798 288.714 32.3534 291.924 32.3534C298.095 32.3534 302.886 33.8082 306.297 36.7179C309.708 39.6275 311.414 44.1676 311.414 50.3381V73.4399H300.427ZM288.086 74.0419C284.926 74.0419 282.217 73.5151 279.959 72.4616C277.702 71.358 275.971 69.878 274.767 68.0219C273.563 66.1657 272.961 64.0838 272.961 61.7761C272.961 59.3681 273.538 57.2611 274.692 55.4551C275.896 53.6491 277.777 52.2445 280.336 51.2411C282.894 50.1876 286.23 49.6609 290.344 49.6609H301.105V56.5086H291.623C288.864 56.5086 286.958 56.9601 285.904 57.8631C284.901 58.7661 284.399 59.8949 284.399 61.2494C284.399 62.7544 284.976 63.9584 286.13 64.8614C287.334 65.7142 288.964 66.1406 291.021 66.1406C292.978 66.1406 294.734 65.6891 296.289 64.7861C297.844 63.833 298.973 62.4534 299.675 60.6474L301.481 66.0654C300.628 68.674 299.073 70.6556 296.815 72.0101C294.558 73.3646 291.648 74.0419 288.086 74.0419ZM324.296 73.4399V32.9554H335.508V44.3934L333.928 41.0824C335.132 38.2229 337.063 36.0657 339.722 34.6109C342.381 33.1059 345.617 32.3534 349.429 32.3534V43.1894C348.928 43.1392 348.476 43.1141 348.075 43.1141C347.674 43.064 347.247 43.0389 346.796 43.0389C343.585 43.0389 340.976 43.967 338.97 45.8231C337.013 47.6291 336.035 50.4635 336.035 54.3264V73.4399H324.296ZM376.043 74.0419C372.681 74.0419 369.671 73.3897 367.013 72.0854C364.404 70.781 362.372 68.7995 360.917 66.1406C359.462 63.4316 358.735 59.9952 358.735 55.8314V32.9554H370.474V54.1006C370.474 57.4618 371.176 59.945 372.581 61.5504C374.036 63.1055 376.068 63.8831 378.676 63.8831C380.482 63.8831 382.088 63.5069 383.492 62.7544C384.897 61.9517 386.001 60.7477 386.803 59.1424C387.606 57.4869 388.007 55.43 388.007 52.9719V32.9554H399.746V73.4399H388.609V62.3029L390.641 65.5386C389.287 68.348 387.28 70.48 384.621 71.9349C382.012 73.3395 379.153 74.0419 376.043 74.0419Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="doc">
+
+  <div class="hero">
+    <span class="coin"></span>
+    <div class="chan"><svg width="132" height="30" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+    <div class="eyebrow">ONE-PAGE GUIDE</div>
+    <h1><span class="hl">Codex</span> 知らないと損する神機能<br>1ページでわかる完全ガイド</h1>
+    <p class="sub">OpenAIのCodexを「たまにコードを書かせるだけのツール」として使っていませんか。クラウドでの自動実行からスマホでの遠隔操作、複数エージェントへの仕事の割り振りまで、公式ドキュメントをもとに整理した機能を優先度順にまとめました。</p>
+    <div class="meta"><span class="k">2026年7月版</span><span>OpenAI公式ドキュメントベース</span><span>初心者〜実務者向け</span><span>図解・対応表つき</span></div>
+  </div>
+
+  <div class="tocbar">
+    <a href="#s1">① Codexとは何か</a><a href="#s2">② 神機能10選</a><a href="#s3">③ 使い方</a><a href="#s4">④ もう一歩進んだ使い方</a>
+  </div>
+
+  <!-- TL;DR -->
+  <section>
+    <div class="sec-h"><div class="no">!</div><h2>まず3行で</h2></div>
+    <div class="tldr">
+      <div class="t"><div class="k">POINT 1</div><p>Codexはターミナル補助の枠を超え、クラウドでの自律実行やGitHub・Linear・Slack連携まで含むAIエージェントとして設計し直されている</p></div>
+      <div class="t"><div class="k">POINT 2</div><p>パソコンの電源が入っていなくても進む「クラウド自動タスク」と、外出先から確認・承認できる「リモート操作」の2つが特にインパクト大</p></div>
+      <div class="t"><div class="k">POINT 3</div><p>Claude Codeと同じ「SKILL.md」形式のオープン標準を採用。特定ツールに縛られない資産として使い回せる</p></div>
+    </div>
+    <div class="secsub">こんな使い方で止まっていませんか</div>
+    <ul class="bullets">
+      <li>Codexをターミナルでコードを書かせるだけの用途にとどめている</li>
+      <li>クラウド自動タスクとリモート操作の違いをよく知らない</li>
+      <li>AGENTS.mdの階層設計やサンドボックス設定を触ったことがない</li>
+    </ul>
+  </section>
+
+  <!-- 1 Codexとは何か -->
+  <section id="s1">
+    <div class="sec-h"><div class="no">1</div><h2>Codexとは何か</h2></div>
+    <p class="body">Codexは、OpenAIがChatGPTに組み込んでいるAIエージェントの働き方です。目標やアイデア、やってほしいタスクを伝えると、Codexが必要な情報を集め、実際に手を動かし、使える成果物を作って返してくれます。単発のチャット応答ではなく、<span class="hl">プロジェクト単位の作業や時間のかかる長時間タスク</span>にも対応している点がポイントです。</p>
+
+    <div class="secsub">動く場所は大きく4つ</div>
+    <div class="feat">
+      <div class="f"><div class="ic">①</div><b>Codex CLI</b><span>ターミナルで動く</span></div>
+      <div class="f"><div class="ic">②</div><b>IDE拡張</b><span>VS Code・JetBrains・Xcode等</span></div>
+      <div class="f"><div class="ic">③</div><b>Codexクラウド</b><span>隔離されたリモート環境</span></div>
+      <div class="f"><div class="ic">④</div><b>ChatGPTデスクトップアプリ</b><span>Work/Codexモード切替</span></div>
+    </div>
+    <p class="note" style="margin-top:10px;">※ デスクトップアプリは単独の「Codexアプリ」ではなく、1つのアプリの中で「ChatGPT Work」（リサーチや文書作成向け）と「Codex」（ソフトウェア開発向け）を切り替えて使う形です。</p>
+
+    <div class="secsub">料金体系</div>
+    <p class="body">Codexは単独の別サブスクリプションではなく、<span class="hl">既存のChatGPTプランに含まれています</span>。</p>
+    <table class="cmp">
+      <thead><tr><th>プラン</th><th>ローカル利用（Web・CLI・VS Code拡張・iOS）</th><th>クラウド連携（GitHubレビュー・Slack等）</th></tr></thead>
+      <tbody>
+        <tr><td>Free・Go</td><td class="yes">○</td><td class="no">–</td></tr>
+        <tr><td>Business・Enterprise以降</td><td class="yes">○</td><td class="yes">○</td></tr>
+      </tbody>
+    </table>
+    <p class="note">2026年4月からは、メッセージ数を基準にした課金から、実際に消費した入力・出力トークン量に応じた「クレジット」制の課金へと切り替わっています。モデルは現在GPT-5.6ファミリーが中心で、最上位の「Sol」・日常使いの「Terra」・大量の定型タスク向けの「Luna」という3階層に分かれます（詳細は下の⑧）。具体的な価格や利用回数の上限は変わりやすい部分なので、大まかな傾向として捉え、正確な数字は公式サイトで確認するのがおすすめです。</p>
+
+    <div class="secsub">ChatGPTとの違い</div>
+    <p class="body">一言でまとめると、Codexは<span class="hl">「別の製品」ではなく「ChatGPTの開発者向けモード」</span>です。その上で、リポジトリごとの実行環境の設定、複数タスクを裏側で並列に走らせる実行方式、GitHub・Linear・Slackといった開発者が普段使うツールとの連携という3点が、普通のChatGPTのチャットにはない上乗せ部分になっています。</p>
+  </section>
+
+  <!-- 2 神機能10選 -->
+  <section id="s2">
+    <div class="sec-h"><div class="no">2</div><h2>知らないと損する神機能10選</h2></div>
+    <p class="lead">公式ドキュメントをもとに、非エンジニアや経営層にとってインパクトが大きい順に紹介します。</p>
+    <div class="cards">
+      <div class="c accent"><div class="pin">①</div><h3>クラウド自動タスク＆スケジュール実行</h3><p>隔離されたクラウド環境でタスクを並列実行。GitHub・Linear・Slackからも起動でき、結果はdiffと要約で返る。Automationsで実行スケジュール（RRULE形式含む）も登録できるが、デスクトップアプリでローカルに紐づけたAutomationはPCが起動している必要がある点に注意。</p></div>
+      <div class="c accent"><div class="pin">②</div><h3>スマホから遠隔操作</h3><p>外出先のスマホから、パソコンで動くCodexのスクリーンショット・diff・テスト結果を確認し、保留中のコマンドを承認・却下できる。認証情報はホスト機に残ったまま、QRコードでペアリング。macOS限定の試験機能からWindows対応・ChatGPT全体の「Remote connections」へ発展。</p></div>
+      <div class="c"><div class="pin">③</div><h3>マルチエージェント編成</h3><p>「並列でやって」と頼むと複数のAI作業者が自動で立ち上がる。<code>.codex/agents/</code>にTOMLで役割（名前・説明・行動指示）を定義し、モデルやサンドボックスを個別に上書きできる。</p></div>
+      <div class="c"><div class="pin">④</div><h3>GitHub自動レビュー＋修正依頼</h3><p>「@codex review」やAutomatic reviews設定で新規PRごとに自動レビュー。既定は重大度の高い指摘（P0・P1）のみ表示。「@codex fix」で修正コミットまで自動で積んでくれる。</p></div>
+      <div class="c"><div class="pin">⑤</div><h3>Skills（SKILL.md形式）</h3><p>Claude Codeと同じ基本フォーマットの公式スキル機能。Anthropicが公開したオープン仕様で、他のAIツールへの使い回しも期待できる。現状はまだ仕様が変わる可能性がある機能。</p></div>
+    </div>
+    <div class="cards" style="margin-top:13px;">
+      <div class="c"><div class="pin">⑥</div><h3>AGENTS.mdの階層構造</h3><p>個人設定からリポジトリ内の各階層のAGENTS.mdを探索し、1つのプロンプトへ連結。深い階層ほど優先される。合計32KiBを超えると、それ以降のファイルは読み込まれなくなる点に注意。</p></div>
+      <div class="c"><div class="pin">⑦</div><h3>自律度の安全ダイヤル</h3><p>read-only・workspace-write・danger-full-accessの3段階サンドボックスと承認ポリシーを組み合わせて調整。クラウドタスクではコード編集中のネット接続も既定でオフになっている。</p></div>
+      <div class="c"><div class="pin">⑧</div><h3>Sol／Terra／Lunaモデル階層</h3><p>最上位の「Sol」・バランス型の「Terra」・高速低コストの「Luna」という3階層。推論の深さも選べ、コストと精度のバランスを調整できる。モデル間の価格差はかなり大きい（目安）。</p></div>
+      <div class="c"><div class="pin">⑨</div><h3>CodexがMCPサーバーになる</h3><p><code>codex mcp-server</code>を実行すると、Codex自身が他のAIエージェントから呼び出される側になる。別のオーケストレーター役のAIが、Codexを子エージェントとして呼び出す構成が組める。</p></div>
+      <div class="c"><div class="pin">⑩</div><h3>GitHub ActionでCIに埋め込む</h3><p>OpenAI公式配布のGitHub Actionで、CIパイプラインの中にCodexを組み込める。「テストに通らなければマージさせない」といった自動ゲートとして、品質チェックを毎回実行できる。</p></div>
+    </div>
+  </section>
+
+  <!-- 3 使い方 -->
+  <section id="s3">
+    <div class="sec-h"><div class="no">3</div><h2>使い方（初心者基準）</h2></div>
+    <p class="lead">「結局何から試せばいいのか」という人向けに、悩みベースの対応表をまとめます。</p>
+    <ul class="map">
+      <li><span class="q">決まった作業を毎日・毎週自動でやってほしい</span><span class="ar">→</span><span class="a">Automationsで、プロンプトとスケジュールをセットで登録する</span></li>
+      <li><span class="q">外出先でも作業の進み具合を確認したい</span><span class="ar">→</span><span class="a">Remote Connectionsでホスト機とスマホをペアリングする</span></li>
+      <li><span class="q">複数の作業を同時に進めてほしい</span><span class="ar">→</span><span class="a">「並列でエージェントを立ち上げて進めてください」と明示的に頼む</span></li>
+      <li><span class="q">プルリクエストのレビューを毎回手動でやるのが大変</span><span class="ar">→</span><span class="a">設定で「Automatic reviews」をオンにする</span></li>
+      <li><span class="q">チーム共通のルールと自分の作業ディレクトリだけのルールを分けたい</span><span class="ar">→</span><span class="a">チーム共通ルールは上の階層に、個別ルールはより深い階層のAGENTS.mdに書く</span></li>
+      <li><span class="q">AIにどこまで任せていいか不安</span><span class="ar">→</span><span class="a">サンドボックスモードを「read-only」から始めて、慣れてきたら「workspace-write」に広げる</span></li>
+    </ul>
+    <p class="note" style="margin-top:12px;">まずは①のクラウド自動タスクと②のリモート操作から触ってみるのがおすすめです。難しい設定を覚える必要はなく、普段お願いしていることをそのまま自然な言葉で伝えるところから始められます。</p>
+  </section>
+
+  <!-- 4 もう一歩進んだ使い方 -->
+  <section id="s4">
+    <div class="sec-h"><div class="no">4</div><h2>もう一歩進んだ使い方</h2></div>
+    <p class="lead">組織としてCodexを本格的に活用する段階に進んだら、次の3点を押さえておくと設計がぶれません。</p>
+    <div class="cards">
+      <div class="c accent"><div class="pin">1</div><h3>AGENTS.mdの階層設計を意識する</h3><p>全社共通のルールはリポジトリのルートに、チームやプロジェクト固有のルールはより深い階層に置く。後から矛盾したルールが増えていくのを防げる。</p></div>
+      <div class="c accent"><div class="pin">2</div><h3>サンドボックスと承認の組み合わせを使い分ける</h3><p>探索や調査だけを任せる場面は読み取り専用にとどめ、実際にコードを書かせる場面だけワークスペース内の読み書きを許可する。自律性と安全性の両立がしやすくなる。</p></div>
+      <div class="c accent"><div class="pin">3</div><h3>モデル階層を作業の性質で使い分ける</h3><p>難易度が高く一発で正確さが求められる仕事にはSol、日常的な作業にはTerra、大量にこなす定型作業にはLuna。コストと精度のバランスを取りながら活用範囲を広げていける。</p></div>
+    </div>
+    <p class="body" style="margin-top:16px;">Codexは、単発のコーディング支援ツールから、ChatGPT全体に組み込まれた自律型のAIエージェントへと姿を変えています。クラウドでの自動実行とスマホからの遠隔操作という体感的にわかりやすい機能から触れてみて、慣れてきたらマルチエージェント編成やAGENTS.mdの階層設計、サンドボックスの安全設定へと理解を広げていくのがおすすめです。</p>
+  </section>
+
+  <footer>
+    <div class="frow">
+      <div class="lg"><svg width="132" height="30" style="color:#fff"><use href="#kawaru-logo"/></svg></div>
+      <a class="cta" href="https://www.youtube.com/@kawaru">チャンネル登録</a>
+    </div>
+    <p class="src">本資料はOpenAIの公式ドキュメントをもとにした非公式のまとめです。仕様は変わるため、最新情報は公式サイトでご確認ください。<br>
+      全文（README）・スライドはこちら: <a href="https://fuuuuuuma.github.io/codex-killer-features-agent-ja/slides.html">スライド版</a></p>
+  </footer>
+</div>
+</body>
+</html>
