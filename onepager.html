@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Codex 知らないと損する神機能 — 1枚資料（AIエージェント/Kawaru）</title>
+<title>Codex 知らないと損する神機能｜1枚でわかる完全ガイド</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   /* ===== セマンティックトークン（テーマはこの :root 値だけ差し替え）===== */
@@ -25,9 +25,9 @@
   .hero .chan b small{display:block;font-size:11px;color:var(--ink-mid);font-weight:500;letter-spacing:.4px;}
   .eyebrow{font-family:var(--head);font-weight:900;color:var(--brand-deep);letter-spacing:2px;font-size:13px;display:inline-flex;align-items:center;gap:9px;margin-bottom:12px;}
   .eyebrow::before{content:'▸';background:var(--accent);color:var(--ink);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;}
-  h1{font-family:var(--head);font-weight:900;font-size:40px;line-height:1.25;color:var(--ink);}
+  h1{font-family:var(--head);font-weight:900;font-size:38px;line-height:1.3;color:var(--ink);}
   h1 .hl{color:var(--brand-deep);}
-  .hero p.sub{font-size:18px;color:var(--ink-mid);font-weight:700;margin-top:14px;max-width:660px;}
+  .hero p.sub{font-size:17px;color:var(--ink-mid);font-weight:700;margin-top:14px;max-width:680px;}
   .meta{margin-top:20px;display:flex;gap:9px;flex-wrap:wrap;}
   .meta span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:6px 15px;font-size:13px;font-weight:700;color:var(--ink-mid);}
   .meta span.k{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);}
@@ -39,7 +39,7 @@
   section{padding:40px 52px;border-bottom:1px solid var(--line);}
   .sec-h{display:flex;align-items:center;gap:13px;margin-bottom:22px;}
   .sec-h .no{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 var(--accent-deep);}
-  .sec-h h2{font-family:var(--head);font-weight:900;font-size:25px;color:var(--ink);}
+  .sec-h h2{font-family:var(--head);font-weight:900;font-size:24px;color:var(--ink);}
   p.body{font-size:16px;color:var(--ink);margin-bottom:12px;}
   p.note{font-size:13px;color:var(--ink-mid);} .hl{color:var(--brand-deep);font-weight:700;} .hl-a{color:var(--accent-deep);font-weight:700;}
   .lead{font-size:17px;color:var(--ink-mid);font-weight:700;}
@@ -51,8 +51,11 @@
   /* lists */
   .bullets{list-style:none;} .bullets li{font-size:16px;font-weight:700;color:var(--ink);padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line);}
   .bullets li::before{content:'';position:absolute;left:2px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:var(--accent);}
-  .checks{list-style:none;} .checks li{font-size:15px;color:var(--ink);padding:7px 0 7px 26px;position:relative;}
+  .checks{list-style:none;} .checks li{font-size:15px;color:var(--ink);padding:9px 0 9px 26px;position:relative;border-bottom:1px solid var(--line);}
+  .checks li:last-child{border-bottom:none;}
   .checks li::before{content:'✔';position:absolute;left:2px;color:var(--brand);font-weight:900;}
+  .checks li b{font-family:var(--head);display:block;color:var(--ink);margin-bottom:2px;}
+  .checks li span{color:var(--ink-mid);font-size:14px;}
   /* 2-col */
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;}
   /* flow */
@@ -60,29 +63,25 @@
   .flow .step{flex:1;background:var(--bg);border:1.5px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;padding:13px 9px;text-align:center;}
   .flow .step .t{font-family:var(--head);font-weight:900;font-size:14px;color:var(--ink);margin-bottom:4px;}
   .flow .step .d{font-size:11px;color:var(--ink-mid);line-height:1.4;}
-  .flow .arrow{display:flex;align-items:center;color:var(--accent);font-size:20px;font-weight:900;padding:0 4px;}
+  .flow .arrow{display:flex;align-items:center;color:var(--accent-deep);font-size:20px;font-weight:900;padding:0 4px;}
   /* stats */
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
   .stat{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:18px;text-align:center;}
-  .stat .n{font-family:var(--head);font-size:36px;font-weight:900;color:var(--brand-deep);line-height:1;} .stat .n small{font-size:16px;}
+  .stat .n{font-family:var(--head);font-size:32px;font-weight:900;color:var(--brand-deep);line-height:1;} .stat .n small{font-size:15px;}
   .stat .u{font-size:12px;color:var(--ink-mid);margin-top:4px;} .stat .l{font-size:13px;font-weight:700;color:var(--ink);margin-top:6px;}
   /* cards */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
-  .cards .c{background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:18px 15px;text-align:center;}
+  .cards .c{background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:18px 15px;text-align:left;}
   .cards .c.accent{border-color:var(--brand);border-width:2px;background:var(--paper);}
-  .cards .c .pin{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;box-shadow:0 2px 0 var(--accent-deep);}
-  .cards .c h3{font-family:var(--head);font-weight:900;font-size:16px;color:var(--ink);margin-bottom:6px;} .cards .c p{font-size:13px;color:var(--ink-mid);line-height:1.55;}
+  .cards .c .pin{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 2px 0 var(--accent-deep);}
+  .cards .c h3{font-family:var(--head);font-weight:900;font-size:15px;color:var(--ink);margin-bottom:6px;line-height:1.4;} .cards .c p{font-size:13px;color:var(--ink-mid);line-height:1.6;}
   .cards .c .mark{font-size:11px;font-weight:700;color:var(--brand-deep);margin-top:7px;}
-  /* before/after */
-  .ba{display:flex;align-items:stretch;gap:14px;}
-  .ba .panel{flex:1;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:18px;}
-  .ba .panel.after{border-color:var(--brand);border-width:2px;background:var(--paper);}
-  .ba .panel .tag{font-family:var(--head);font-weight:900;font-size:12px;border-radius:999px;padding:3px 11px;display:inline-block;margin-bottom:9px;}
-  .ba .panel.before .tag{background:var(--line);color:var(--ink-mid);} .ba .panel.after .tag{background:var(--brand);color:#fff;}
-  .ba .panel ul{list-style:none;} .ba .panel li{font-size:14px;color:var(--ink);padding:5px 0 5px 20px;position:relative;}
-  .ba .panel.before li::before{content:'×';position:absolute;left:0;color:var(--ink-sub);font-weight:900;}
-  .ba .panel.after li::before{content:'○';position:absolute;left:0;color:var(--brand);font-weight:900;}
-  .ba .mid{display:flex;align-items:center;color:var(--accent);font-size:26px;font-weight:900;}
+  /* theme group（2章：拡張機能を4テーマでグルーピング） */
+  .theme-group{border:1.5px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px;background:var(--paper);}
+  .theme-group .th{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+  .theme-group .th .tag{background:var(--brand);color:#fff;font-family:var(--head);font-weight:900;font-size:12px;border-radius:999px;padding:4px 13px;white-space:nowrap;}
+  .theme-group .th h3{font-family:var(--head);font-weight:900;font-size:18px;color:var(--ink);}
+  .theme-group .lead2{font-size:13px;color:var(--ink-mid);margin-bottom:14px;}
   /* table */
   table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px;}
   table.cmp th,table.cmp td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);}
@@ -93,23 +92,23 @@
   /* feature grid */
   .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
   .feat .f{background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:13px;text-align:center;}
-  .feat .f .ic{width:34px;height:34px;border-radius:9px;background:var(--brand-soft);color:var(--brand-deep);font-family:var(--head);font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 7px;}
+  .feat .f .ic{width:34px;height:34px;border-radius:9px;background:var(--brand-soft);color:var(--brand-deep);font-family:var(--head);font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 7px;font-size:16px;}
   .feat .f b{font-size:13px;color:var(--ink);display:block;} .feat .f span{font-size:11px;color:var(--ink-mid);}
   /* map */
-  .map{list-style:none;} .map li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--ink);padding:11px 14px;margin-bottom:9px;background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:11px;}
-  .map li .q{flex:1;} .map li .ar{color:var(--accent);font-weight:900;} .map li .a{flex:1.3;color:var(--brand-deep);font-weight:700;}
+  .map{list-style:none;} .map li{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--ink);padding:11px 14px;margin-bottom:9px;background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:11px;}
+  .map li .q{flex:1.1;} .map li .ar{color:var(--accent-deep);font-weight:900;} .map li .a{flex:1.3;color:var(--brand-deep);font-weight:700;}
   /* steps */
   .steps{list-style:none;} .steps li{font-size:15px;font-weight:600;color:var(--ink);padding:11px 14px 11px 50px;position:relative;margin-bottom:9px;background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:11px;}
   .steps li .n{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:27px;height:27px;background:var(--accent);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:900;font-size:13px;box-shadow:0 2px 0 var(--accent-deep);}
-  /* cycle */
-  .cycle{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
-  .cycle .node{width:120px;height:120px;border-radius:50%;background:var(--brand-soft);border:2px solid var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;}
-  .cycle .node b{font-family:var(--head);font-size:14px;color:var(--brand-deep);} .cycle .node span{font-size:10.5px;color:var(--ink-mid);}
-  .cycle .ar{color:var(--accent);font-size:22px;font-weight:900;}
-  /* timeline */
-  .timeline .row{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);}
-  .timeline .tbadge{flex-shrink:0;background:var(--brand);color:#fff;font-family:var(--head);font-weight:900;border-radius:7px;padding:5px 12px;font-size:13px;min-width:84px;text-align:center;}
-  .timeline .row b{font-family:var(--head);font-size:15px;color:var(--ink);} .timeline .row p{font-size:13px;color:var(--ink-mid);margin-top:2px;}
+  .steps li b{font-family:var(--head);display:block;margin-bottom:3px;}
+  .steps li span{font-weight:400;color:var(--ink-mid);font-size:13px;}
+  /* prompt */
+  .prompt{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--ink);color:#ECECEA;border-radius:10px;padding:14px 16px;line-height:1.65;margin-top:10px;}
+  .prompt .c{color:var(--accent);} .prompt .cm{color:var(--ink-sub);}
+  /* note box */
+  .box{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;padding:18px 20px;}
+  .box h3{font-family:var(--head);font-weight:900;color:var(--accent-deep);font-size:16px;margin-bottom:8px;}
+  .box ul{margin-left:18px;font-size:14px;color:var(--ink);} .box li{margin-bottom:5px;}
   /* footer */
   footer{background:var(--ink);color:#EBEBE7;padding:36px 52px;}
   footer .frow{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;}
@@ -118,7 +117,6 @@
   footer .cta{background:var(--accent);color:var(--ink);border-radius:999px;padding:11px 24px;font-family:var(--head);font-weight:900;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;}
   footer .src{font-size:12px;color:#9C9C96;margin-top:16px;line-height:1.8;} footer .src a{color:var(--accent);text-decoration:none;}
   .secsub{font-family:var(--head);font-weight:900;font-size:15px;color:var(--ink);margin:18px 0 10px;}
-  code{font-family:ui-monospace,Menlo,monospace;font-size:0.93em;}
 </style>
 </head>
 <body>
@@ -140,114 +138,159 @@
     <span class="coin"></span>
     <div class="chan"><svg width="132" height="30" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
     <div class="eyebrow">ONE-PAGE GUIDE</div>
-    <h1><span class="hl">Codex</span> 知らないと損する神機能<br>1ページでわかる完全ガイド</h1>
-    <p class="sub">OpenAIのCodexを「たまにコードを書かせるだけのツール」として使っていませんか。クラウドでの自動実行からスマホでの遠隔操作、複数エージェントへの仕事の割り振りまで、公式ドキュメントをもとに整理した機能を優先度順にまとめました。</p>
-    <div class="meta"><span class="k">2026年7月版</span><span>OpenAI公式ドキュメントベース</span><span>初心者〜実務者向け</span><span>図解・対応表つき</span></div>
+    <h1><span class="hl">Codex</span> 知らないと損する神機能<br>3つの疑問で読み解く完全ガイド</h1>
+    <p class="sub">OpenAIのCodexを「たまにコードを書かせるだけのツール」で終わらせていませんか。土台→全体像→今日からの設定、という1本の流れで一気通貫に理解できるようにまとめました。</p>
+    <div class="meta"><span class="k">2026年版</span><span>土台から理解する構成</span><span>所要8分</span><span>図解つき</span></div>
   </div>
 
   <div class="tocbar">
-    <a href="#s1">① Codexとは何か</a><a href="#s2">② 神機能10選</a><a href="#s3">③ 使い方</a><a href="#s4">④ もう一歩進んだ使い方</a>
+    <a href="#s1">① Codexの3つの土台</a><a href="#s2">② Codex全体像</a><a href="#s3">③ 今日から何を設定するか</a>
+    <a href="#s4">④ 使い方</a><a href="#s5">⑤ もう一歩</a>
   </div>
+
+  <!-- 3つの疑問（導入） -->
+  <section id="q">
+    <div class="sec-h"><div class="no">?</div><h2>この資料で解決する3つの疑問</h2></div>
+    <div class="cards">
+      <div class="c"><div class="pin">①</div><h3>土台は結局何なのか</h3><p>AGENTS.md・Skills・MCPという言葉は出てくるけど、それぞれ何のためにあるのか</p><p class="mark">→ 1章で解説</p></div>
+      <div class="c accent"><div class="pin">②</div><h3>全体は何をしてくれるのか</h3><p>それが分かった上で、Codex全体は何をしてくれるのか。機能が多すぎて何から手をつければいいか分からない</p><p class="mark">→ 2章で解説</p></div>
+      <div class="c"><div class="pin">③</div><h3>今日から何を設定するか</h3><p>実際に手を動かすなら、具体的に何から始めればいいのか</p><p class="mark">→ 3章で解説</p></div>
+    </div>
+    <p class="note" style="margin-top:14px;">この3つは独立した話ではありません。①が土台になって②が理解でき、②の中の一部を実際に設定したものが③になる——1本の流れでつながっています。以下、その順番のまま解説します。</p>
+  </section>
 
   <!-- TL;DR -->
   <section>
-    <div class="sec-h"><div class="no">!</div><h2>まず3行で</h2></div>
+    <div class="sec-h"><div class="no">!</div><h2>まず3行で（TL;DR）</h2></div>
     <div class="tldr">
-      <div class="t"><div class="k">POINT 1</div><p>Codexはターミナル補助の枠を超え、クラウドでの自律実行やGitHub・Linear・Slack連携まで含むAIエージェントとして設計し直されている</p></div>
-      <div class="t"><div class="k">POINT 2</div><p>パソコンの電源が入っていなくても進む「クラウド自動タスク」と、外出先から確認・承認できる「リモート操作」の2つが特にインパクト大</p></div>
-      <div class="t"><div class="k">POINT 3</div><p>Claude Codeと同じ「SKILL.md」形式のオープン標準を採用。特定ツールに縛られない資産として使い回せる</p></div>
+      <div class="t"><div class="k">POINT 1</div><p>Codexはもはや「ターミナルで動くコーディング補助」だけの存在ではない。AGENTS.md（ルール）・Skills（実行できる手順）・MCP（外部接続）という3つの土台の上に、ChatGPT全体に統合されたAIエージェントとしての働き方が乗っている構造。</p></div>
+      <div class="t"><div class="k">POINT 2</div><p>土台が分かると、拡張機能も「バラバラな10個」ではなく、任せる範囲を広げる・仕上げの質を上げる・使える場所を広げる・安全に賢く使う、という4つのテーマで一気に見通しがよくなる。</p></div>
+      <div class="t"><div class="k">POINT 3</div><p>CodexのSkillsはClaude Codeと同じオープン標準（SKILL.md形式）を採用しているため、特定のAIツールに縛られない組織作りを考えている経営者・マネージャーほど、この設計思想を理解しておく価値がある。</p></div>
     </div>
-    <div class="secsub">こんな使い方で止まっていませんか</div>
-    <ul class="bullets">
-      <li>Codexをターミナルでコードを書かせるだけの用途にとどめている</li>
-      <li>クラウド自動タスクとリモート操作の違いをよく知らない</li>
-      <li>AGENTS.mdの階層設計やサンドボックス設定を触ったことがない</li>
-    </ul>
   </section>
 
-  <!-- 1 Codexとは何か -->
+  <!-- 1. 疑問①：3つの土台 -->
   <section id="s1">
-    <div class="sec-h"><div class="no">1</div><h2>Codexとは何か</h2></div>
-    <p class="body">Codexは、OpenAIがChatGPTに組み込んでいるAIエージェントの働き方です。目標やアイデア、やってほしいタスクを伝えると、Codexが必要な情報を集め、実際に手を動かし、使える成果物を作って返してくれます。単発のチャット応答ではなく、<span class="hl">プロジェクト単位の作業や時間のかかる長時間タスク</span>にも対応している点がポイントです。</p>
+    <div class="sec-h"><div class="no">1</div><h2>疑問①：Codexを動かしている3つの土台</h2></div>
+    <p class="body">「AGENTS.md」「Skills」「MCP」——調べているとよく出会う3つの言葉も、バラバラに説明されると分かりにくいものです。まずCodexそのものの立ち位置を確認したうえで、この3つを「土台」として1つのセットで理解します。</p>
 
-    <div class="secsub">動く場所は大きく4つ</div>
+    <div class="secsub">そもそもCodexとは何か</div>
+    <p class="body" style="font-size:15px;">OpenAIがChatGPTに組み込んでいるAIエージェントの働き方。目標やタスクを伝えると、必要な情報を集め、実際に手を動かし、成果物を作って返してくれます。単発のチャット応答ではなく、プロジェクト単位の作業や長時間タスクにも対応する点がポイントです。</p>
     <div class="feat">
-      <div class="f"><div class="ic">①</div><b>Codex CLI</b><span>ターミナルで動く</span></div>
-      <div class="f"><div class="ic">②</div><b>IDE拡張</b><span>VS Code・JetBrains・Xcode等</span></div>
-      <div class="f"><div class="ic">③</div><b>Codexクラウド</b><span>隔離されたリモート環境</span></div>
-      <div class="f"><div class="ic">④</div><b>ChatGPTデスクトップアプリ</b><span>Work/Codexモード切替</span></div>
+      <div class="f"><div class="ic">⌨️</div><b>Codex CLI</b><span>ターミナルで動く</span></div>
+      <div class="f"><div class="ic">🧩</div><b>IDE拡張</b><span>VS Code / JetBrains / Xcode</span></div>
+      <div class="f"><div class="ic">☁️</div><b>Codexクラウド</b><span>隔離されたリモート環境</span></div>
+      <div class="f"><div class="ic">🖥️</div><b>デスクトップアプリ</b><span>ChatGPT内でモード切替</span></div>
     </div>
-    <p class="note" style="margin-top:10px;">※ デスクトップアプリは単独の「Codexアプリ」ではなく、1つのアプリの中で「ChatGPT Work」（リサーチや文書作成向け）と「Codex」（ソフトウェア開発向け）を切り替えて使う形です。</p>
+    <p class="note" style="margin-top:10px;">デスクトップアプリは単独の「Codexアプリ」ではなく、1つのアプリの中で通常のChatGPT会話・「ChatGPT Work」・「Codex」を切り替えて使う形。料金も単独サブスクリプションではなく既存のChatGPTプランに含まれ、2026年4月からはトークン消費量に応じた「クレジット」制課金に切り替わっている。正確な価格・上限は変わりやすいため公式サイトでの確認がおすすめ。</p>
 
-    <div class="secsub">料金体系</div>
-    <p class="body">Codexは単独の別サブスクリプションではなく、<span class="hl">既存のChatGPTプランに含まれています</span>。</p>
-    <table class="cmp">
-      <thead><tr><th>プラン</th><th>ローカル利用（Web・CLI・VS Code拡張・iOS）</th><th>クラウド連携（GitHubレビュー・Slack等）</th></tr></thead>
-      <tbody>
-        <tr><td>Free・Go</td><td class="yes">○</td><td class="no">–</td></tr>
-        <tr><td>Business・Enterprise以降</td><td class="yes">○</td><td class="yes">○</td></tr>
-      </tbody>
-    </table>
-    <p class="note">2026年4月からは、メッセージ数を基準にした課金から、実際に消費した入力・出力トークン量に応じた「クレジット」制の課金へと切り替わっています。モデルは現在GPT-5.6ファミリーが中心で、最上位の「Sol」・日常使いの「Terra」・大量の定型タスク向けの「Luna」という3階層に分かれます（詳細は下の⑧）。具体的な価格や利用回数の上限は変わりやすい部分なので、大まかな傾向として捉え、正確な数字は公式サイトで確認するのがおすすめです。</p>
-
-    <div class="secsub">ChatGPTとの違い</div>
-    <p class="body">一言でまとめると、Codexは<span class="hl">「別の製品」ではなく「ChatGPTの開発者向けモード」</span>です。その上で、リポジトリごとの実行環境の設定、複数タスクを裏側で並列に走らせる実行方式、GitHub・Linear・Slackといった開発者が普段使うツールとの連携という3点が、普通のChatGPTのチャットにはない上乗せ部分になっています。</p>
-  </section>
-
-  <!-- 2 神機能10選 -->
-  <section id="s2">
-    <div class="sec-h"><div class="no">2</div><h2>知らないと損する神機能10選</h2></div>
-    <p class="lead">公式ドキュメントをもとに、非エンジニアや経営層にとってインパクトが大きい順に紹介します。</p>
+    <div class="secsub">土台となる3つ</div>
     <div class="cards">
-      <div class="c accent"><div class="pin">①</div><h3>クラウド自動タスク＆スケジュール実行</h3><p>隔離されたクラウド環境でタスクを並列実行。GitHub・Linear・Slackからも起動でき、結果はdiffと要約で返る。Automationsで実行スケジュール（RRULE形式含む）も登録できるが、デスクトップアプリでローカルに紐づけたAutomationはPCが起動している必要がある点に注意。</p></div>
-      <div class="c accent"><div class="pin">②</div><h3>スマホから遠隔操作</h3><p>外出先のスマホから、パソコンで動くCodexのスクリーンショット・diff・テスト結果を確認し、保留中のコマンドを承認・却下できる。認証情報はホスト機に残ったまま、QRコードでペアリング。macOS限定の試験機能からWindows対応・ChatGPT全体の「Remote connections」へ発展。</p></div>
-      <div class="c"><div class="pin">③</div><h3>マルチエージェント編成</h3><p>「並列でやって」と頼むと複数のAI作業者が自動で立ち上がる。<code>.codex/agents/</code>にTOMLで役割（名前・説明・行動指示）を定義し、モデルやサンドボックスを個別に上書きできる。</p></div>
-      <div class="c"><div class="pin">④</div><h3>GitHub自動レビュー＋修正依頼</h3><p>「@codex review」やAutomatic reviews設定で新規PRごとに自動レビュー。既定は重大度の高い指摘（P0・P1）のみ表示。「@codex fix」で修正コミットまで自動で積んでくれる。</p></div>
-      <div class="c"><div class="pin">⑤</div><h3>Skills（SKILL.md形式）</h3><p>Claude Codeと同じ基本フォーマットの公式スキル機能。Anthropicが公開したオープン仕様で、他のAIツールへの使い回しも期待できる。現状はまだ仕様が変わる可能性がある機能。</p></div>
+      <div class="c"><div class="pin">📜</div><h3>AGENTS.md<br>ルールを持ち込む</h3><p>個人設定からリポジトリ内の各階層まで連結して読み込む。作業ディレクトリに近い階層ほど優先。合計32KiB超で以降は読み込まれない。AGENTS.override.mdで一時上書きも可能。</p></div>
+      <div class="c accent"><div class="pin">🧠</div><h3>Skills<br>知見を移植する</h3><p>特定の作業のときだけ呼ぶ実行可能な手順。必須のSKILL.mdはAnthropicが公開したオープン仕様で、Claude Codeと基本フォーマットが同じ。名前と説明だけを先に読み込み、本文は必要時に読み込む設計。</p></div>
+      <div class="c"><div class="pin">🔌</div><h3>MCP<br>外部と繋ぐ</h3><p>AIと外部サービスをつなぐ共通規格。設定はTOML形式でChatGPTアプリ・CLI・IDE拡張が共有。codex mcp-serverでCodex自身が他のAIから呼び出される側にもなれる。</p></div>
     </div>
-    <div class="cards" style="margin-top:13px;">
-      <div class="c"><div class="pin">⑥</div><h3>AGENTS.mdの階層構造</h3><p>個人設定からリポジトリ内の各階層のAGENTS.mdを探索し、1つのプロンプトへ連結。深い階層ほど優先される。合計32KiBを超えると、それ以降のファイルは読み込まれなくなる点に注意。</p></div>
-      <div class="c"><div class="pin">⑦</div><h3>自律度の安全ダイヤル</h3><p>read-only・workspace-write・danger-full-accessの3段階サンドボックスと承認ポリシーを組み合わせて調整。クラウドタスクではコード編集中のネット接続も既定でオフになっている。</p></div>
-      <div class="c"><div class="pin">⑧</div><h3>Sol／Terra／Lunaモデル階層</h3><p>最上位の「Sol」・バランス型の「Terra」・高速低コストの「Luna」という3階層。推論の深さも選べ、コストと精度のバランスを調整できる。モデル間の価格差はかなり大きい（目安）。</p></div>
-      <div class="c"><div class="pin">⑨</div><h3>CodexがMCPサーバーになる</h3><p><code>codex mcp-server</code>を実行すると、Codex自身が他のAIエージェントから呼び出される側になる。別のオーケストレーター役のAIが、Codexを子エージェントとして呼び出す構成が組める。</p></div>
-      <div class="c"><div class="pin">⑩</div><h3>GitHub ActionでCIに埋め込む</h3><p>OpenAI公式配布のGitHub Actionで、CIパイプラインの中にCodexを組み込める。「テストに通らなければマージさせない」といった自動ゲートとして、品質チェックを毎回実行できる。</p></div>
-    </div>
+    <p class="body" style="margin-top:14px;">ルール・知見・外部接続——この3つが揃うと、Codexは「毎回ゼロから指示を聞くだけの存在」から「自分たちの型を持ち、実行可能な知見を蓄え、外の世界と繋がって動ける存在」に変わります。ここから先の拡張機能は、すべてこの土台をどう広げるかという話になります。</p>
   </section>
 
-  <!-- 3 使い方 -->
+  <!-- 2. 疑問②：全体像（4テーマ・平坦列挙にしない） -->
+  <section id="s2">
+    <div class="sec-h"><div class="no">2</div><h2>疑問②：Codex全体は何をしてくれるのか</h2></div>
+    <p class="body">土台の3つができた上で、Codexは「どう任せる範囲を広げるか」「どう仕上げの質を上げるか」「どこから使えるようにするか」「どう安全に・賢く使うか」という4つの方向にさらに機能を広げています。</p>
+
+    <div class="theme-group">
+      <div class="th"><span class="tag">テーマ 1</span><h3>🚀 任せる範囲を広げる</h3></div>
+      <p class="lead2">クラウド環境と複数エージェントで、「どこまで・何人で」任せられるかを広げる2つの機能</p>
+      <div class="cards" style="grid-template-columns:repeat(2,1fr);">
+        <div class="c"><div class="pin">☁️</div><h3>クラウド自動タスク</h3><p>隔離リモート環境で並列実行。GitHubのPR/Issue、Linear、Slackから起動可能。「Automations」でプロンプト・スキル・実行スケジュール（RRULE形式）をセット登録できる。ChatGPT起動分は常時クラウド稼働、デスクトップアプリ紐付け分はPC起動が必要。</p></div>
+        <div class="c"><div class="pin">🧑‍🤝‍🧑</div><h3>マルチエージェント編成</h3><p>「並列でやって」と頼むと複数のAI作業者を自動編成。標準はdefault/worker/explorerの3種。明示的に頼んで初めて並列化し、全員の結果を待って1つにまとめて報告する。実験機能としてCSVの1行につき1体を割り振る仕組みもある。</p></div>
+      </div>
+    </div>
+
+    <div class="theme-group">
+      <div class="th"><span class="tag">テーマ 2</span><h3>✨ 仕上げの質を上げる</h3></div>
+      <p class="lead2">プルリクエストの品質チェックを自動化する2つの機能</p>
+      <div class="cards" style="grid-template-columns:repeat(2,1fr);">
+        <div class="c"><div class="pin">🔍</div><h3>GitHub自動レビュー</h3><p>「@codex review」コメントか「Automatic reviews」設定で、新しいPRが作られるたびに自動レビューが走る。既定はP0/P1のみ表示。AGENTS.mdで重大度ルールを独自にカスタマイズでき、「@codex fix the P1 issue」で修正コミットまで自動で積める。</p></div>
+        <div class="c"><div class="pin">⚙️</div><h3>GitHub Action</h3><p>公式openai/codex-action@v1を使い、CIパイプラインに常時稼働の品質ゲートとして組み込める。テストに通らなければマージさせない、といった自動化が可能。都度呼び出す対話的レビューボットとは別の位置づけ。</p></div>
+      </div>
+    </div>
+
+    <div class="theme-group">
+      <div class="th"><span class="tag">テーマ 3</span><h3>📱 使える場所を広げる</h3></div>
+      <p class="lead2">パソコンの前にいなくても、進み具合を確認・操作できる機能</p>
+      <div class="cards" style="grid-template-columns:1fr;">
+        <div class="c"><div class="pin">📡</div><h3>スマホからの遠隔操作（Remote Connections）</h3><p>自宅や職場のパソコンで動いているCodexの作業を、外出先のスマホからリアルタイムに確認・操作できる。スクリーンショットやターミナル出力、diff、テスト結果を見て、保留中のコマンドを承認・却下したり、モデルを切り替えたりできる。認証情報やファイルはホスト機側に残ったままで、通信はセキュアな中継層を経由する。macOSホスト限定の試験的な機能から始まり、Windowsホストにも対応してChatGPTデスクトップアプリ全体を遠隔操作できる、より汎用的な機能に発展している。</p></div>
+      </div>
+    </div>
+
+    <div class="theme-group">
+      <div class="th"><span class="tag">テーマ 4</span><h3>🛡️ 安全に・賢く使う</h3></div>
+      <p class="lead2">どこまで任せるか・どのモデルを使うかを調整する2つの機能</p>
+      <div class="cards" style="grid-template-columns:repeat(2,1fr);">
+        <div class="c"><div class="pin">🔒</div><h3>サンドボックス</h3><p>ローカルは読み取りのみの「read-only」、読み書きと定型コマンドを許す「workspace-write」（既定）、制限のない「danger-full-access」の3段階＋承認ポリシーで調整。クラウドタスク側は編集中のネットアクセスが既定オフで、秘密情報はセットアップ実行中だけ復号され、コードを書き始める前に消去される。</p></div>
+        <div class="c"><div class="pin">🧮</div><h3>モデル階層</h3><p>GPT-5.6ファミリーは最上位「Sol」・バランス型「Terra」（日常使い）・高速低コストの「Luna」の3階層。推論エフォートもLow〜Ultraまで選べる。2026年4月からトークン消費量連動の「クレジット」制課金で、モデル間の価格差はかなり大きい。正確な最新情報は公式サイトで確認を。</p></div>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:6px;">土台の3つ（AGENTS.md・Skills・MCP）を押さえた上で、任せる範囲・仕上げの質・使える場所・安全に賢く使う、という4方向に機能が広がっている——という構造で捉えると、機能が多くても迷わずに済みます。研究プレビュー段階の機能を多く含むため、料金や仕様が変わる可能性がある点は留意してください。</p>
+  </section>
+
+  <!-- 3. 疑問③：今日から何を設定するか -->
   <section id="s3">
-    <div class="sec-h"><div class="no">3</div><h2>使い方（初心者基準）</h2></div>
-    <p class="lead">「結局何から試せばいいのか」という人向けに、悩みベースの対応表をまとめます。</p>
+    <div class="sec-h"><div class="no">3</div><h2>疑問③：今日から何を設定すればいいか</h2></div>
+    <p class="body">全体像が見えたところで、最後に「実際に何を手を動かして設定すればいいのか」を具体的に見ていきます。</p>
+    <ul class="steps">
+      <li><span class="n">1</span><b>まず、AGENTS.mdを自動生成する</b><span>CLIをインストールしたら、プロジェクトのフォルダで<code>/init</code>コマンドを実行するとひな形を自動生成。ここにチームがいつも守ってほしいルールを書き足すのが最初の一歩。</span></li>
+      <li><span class="n">2</span><b>最初のMCPサーバーを繋いでみる</b><span>コマンド一発で使いたい外部サービスのMCPサーバーを追加できる。GitHub・Slack・Linearなど、普段の業務で使っているツールから繋ぐと効果を実感しやすい。</span></li>
+      <li><span class="n">3</span><b>スキルを試す・探す</b><span>自分の業務に合わせたオリジナルのSKILL.mdを自作するのが一番価値が大きい。他の人の知見を借りたいときはVercelが運営する「skills.sh」。上位に並ぶ多くがサービス提供企業自身の公開物で、信頼性の面で安心しやすい。</span></li>
+      <li><span class="n">4</span><b>良いスキルの安全な探し方</b><span>skills.shのように出どころが分かりやすい場所を優先。コミュニティ主導の第三者ディレクトリは誰でも公開できる以上、脆弱性のあるものが紛れる可能性もゼロではない。インストール数が多く、公式や有名企業発のものほど安心しやすい。</span></li>
+    </ul>
+    <div class="prompt"><span class="cm"># macOS/Linux にインストール</span><br>curl -fsSL https://chatgpt.com/codex/install.sh | sh<br><span class="cm"># プロジェクトのフォルダで</span><br><span class="c">&gt;</span> /init</div>
+    <div class="prompt" style="margin-top:8px;"><span class="cm"># 最初のMCPサーバーを追加</span><br><span class="c">$</span> codex mcp add &lt;name&gt; [options] -- &lt;command&gt;</div>
+  </section>
+
+  <!-- 4. 今日からの使い方 -->
+  <section id="s4">
+    <div class="sec-h"><div class="no">4</div><h2>今日からの使い方（悩みベース）</h2></div>
+    <p class="body">3つの疑問への答えが出そろったところで、「結局何からやればいいの」という人向けに、悩みベースの対応表をまとめます。</p>
     <ul class="map">
-      <li><span class="q">決まった作業を毎日・毎週自動でやってほしい</span><span class="ar">→</span><span class="a">Automationsで、プロンプトとスケジュールをセットで登録する</span></li>
+      <li><span class="q">チーム共通ルールと個別ルールを分けたい</span><span class="ar">→</span><span class="a">共通ルールは上の階層に、個別ルールはより深い階層のAGENTS.mdに書く</span></li>
+      <li><span class="q">決まった作業を毎日・毎週自動でやってほしい</span><span class="ar">→</span><span class="a">Automationsでプロンプトとスケジュールをセットで登録する</span></li>
       <li><span class="q">外出先でも作業の進み具合を確認したい</span><span class="ar">→</span><span class="a">Remote Connectionsでホスト機とスマホをペアリングする</span></li>
       <li><span class="q">複数の作業を同時に進めてほしい</span><span class="ar">→</span><span class="a">「並列でエージェントを立ち上げて進めてください」と明示的に頼む</span></li>
-      <li><span class="q">プルリクエストのレビューを毎回手動でやるのが大変</span><span class="ar">→</span><span class="a">設定で「Automatic reviews」をオンにする</span></li>
-      <li><span class="q">チーム共通のルールと自分の作業ディレクトリだけのルールを分けたい</span><span class="ar">→</span><span class="a">チーム共通ルールは上の階層に、個別ルールはより深い階層のAGENTS.mdに書く</span></li>
-      <li><span class="q">AIにどこまで任せていいか不安</span><span class="ar">→</span><span class="a">サンドボックスモードを「read-only」から始めて、慣れてきたら「workspace-write」に広げる</span></li>
+      <li><span class="q">PRレビューを毎回手動でやるのが大変</span><span class="ar">→</span><span class="a">設定で「Automatic reviews」をオンにする</span></li>
+      <li><span class="q">AIにどこまで任せていいか不安</span><span class="ar">→</span><span class="a">サンドボックスを「read-only」から始め、慣れたら「workspace-write」に広げる</span></li>
     </ul>
-    <p class="note" style="margin-top:12px;">まずは①のクラウド自動タスクと②のリモート操作から触ってみるのがおすすめです。難しい設定を覚える必要はなく、普段お願いしていることをそのまま自然な言葉で伝えるところから始められます。</p>
+    <p class="note" style="margin-top:10px;">まずはAGENTS.mdの自動生成とMCPサーバーの接続、この2つから触ってみるのがおすすめです。難しい設定を覚える必要はなく、普段お願いしていることをそのまま自然な言葉で伝えるところから始められます。</p>
   </section>
 
-  <!-- 4 もう一歩進んだ使い方 -->
-  <section id="s4">
-    <div class="sec-h"><div class="no">4</div><h2>もう一歩進んだ使い方</h2></div>
-    <p class="lead">組織としてCodexを本格的に活用する段階に進んだら、次の3点を押さえておくと設計がぶれません。</p>
-    <div class="cards">
-      <div class="c accent"><div class="pin">1</div><h3>AGENTS.mdの階層設計を意識する</h3><p>全社共通のルールはリポジトリのルートに、チームやプロジェクト固有のルールはより深い階層に置く。後から矛盾したルールが増えていくのを防げる。</p></div>
-      <div class="c accent"><div class="pin">2</div><h3>サンドボックスと承認の組み合わせを使い分ける</h3><p>探索や調査だけを任せる場面は読み取り専用にとどめ、実際にコードを書かせる場面だけワークスペース内の読み書きを許可する。自律性と安全性の両立がしやすくなる。</p></div>
-      <div class="c accent"><div class="pin">3</div><h3>モデル階層を作業の性質で使い分ける</h3><p>難易度が高く一発で正確さが求められる仕事にはSol、日常的な作業にはTerra、大量にこなす定型作業にはLuna。コストと精度のバランスを取りながら活用範囲を広げていける。</p></div>
+  <!-- 5. もう一歩進んだ使い方 -->
+  <section id="s5">
+    <div class="sec-h"><div class="no">5</div><h2>もう一歩進んだ使い方</h2></div>
+    <p class="body">組織としてCodexを本格的に活用する段階に進んだら、次の3点を押さえておくと設計がぶれません。</p>
+    <ul class="checks">
+      <li><b>AGENTS.mdの階層設計を最初から意識する</b><span>全社共通のルールはリポジトリのルートに、チーム・プロジェクト固有のルールはより深い階層に置く。後から矛盾したルールが増えていくのを防げる。</span></li>
+      <li><b>サンドボックスと承認ポリシーを重要度で使い分ける</b><span>探索や調査だけを任せる場面では読み取り専用にとどめ、実際にコードを書かせる場面だけワークスペース内の読み書きを許可する。自律性と安全性を両立しやすくなる。</span></li>
+      <li><b>モデル階層を作業の性質で使い分ける</b><span>難易度が高く一発で正確さが求められる仕事にはSol、日常的な作業にはTerra、大量にこなす定型作業にはLuna。コストと精度のバランスを取りながら活用範囲を広げていける。</span></li>
+    </ul>
+    <div class="box" style="margin-top:16px;">
+      <h3>3つの疑問を振り返ると</h3>
+      <ul>
+        <li>① 土台は、ルールを持ち込むAGENTS.md・知見を移植するSkills・外部と繋ぐMCPの3つ</li>
+        <li>② その土台の上に、任せる範囲・仕上げの質・使える場所・安全に賢く使う、という4方向へ広がる拡張機能が乗った構造</li>
+        <li>③ 始めるなら、AGENTS.mdの自動生成とMCPサーバーの接続から。スキルはまず自作、他人の知見を借りたいときはskills.shを使う</li>
+      </ul>
     </div>
-    <p class="body" style="margin-top:16px;">Codexは、単発のコーディング支援ツールから、ChatGPT全体に組み込まれた自律型のAIエージェントへと姿を変えています。クラウドでの自動実行とスマホからの遠隔操作という体感的にわかりやすい機能から触れてみて、慣れてきたらマルチエージェント編成やAGENTS.mdの階層設計、サンドボックスの安全設定へと理解を広げていくのがおすすめです。</p>
   </section>
 
   <footer>
     <div class="frow">
       <div class="lg"><svg width="132" height="30" style="color:#fff"><use href="#kawaru-logo"/></svg></div>
-      <a class="cta" href="https://www.youtube.com/@kawaru">チャンネル登録</a>
+      <a class="cta" href="https://www.youtube.com/channel/UCNICLDrokfu0zI7CDz4gqZQ">チャンネル登録</a>
     </div>
-    <p class="src">本資料はOpenAIの公式ドキュメントをもとにした非公式のまとめです。仕様は変わるため、最新情報は公式サイトでご確認ください。<br>
-      全文（README）・スライドはこちら: <a href="https://fuuuuuuma.github.io/codex-killer-features-agent-ja/slides.html">スライド版</a></p>
+    <p class="src">全文（README）は <a href="https://github.com/fuuuuuuma/codex-killer-features-agent-ja">GitHubリポジトリ</a>、スライド資料は <a href="./slides.html">slides.html</a> からご覧いただけます。<br>
+      ※ 本資料は非公式のリサーチノートです。料金・仕様は変わりやすいため、最新情報は公式サイトでご確認ください。</p>
   </footer>
 </div>
 </body>

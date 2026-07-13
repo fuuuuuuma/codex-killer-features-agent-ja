@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>Codex 知らないと損する神機能10選 — AIエージェント/Kawaru スライド</title>
+<title>【Codex】知らないと損する神機能 — AIエージェント版（35枚）</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   /* ===== セマンティックトークン（テーマはこの :root 値だけ差し替え）===== */
@@ -75,13 +75,13 @@
   .flow .step{flex:1;background:var(--paper);border:1.5px solid var(--line);border-top:4px solid var(--brand);border-radius:12px;padding:18px 14px;text-align:center;}
   .flow .step .t{font-family:var(--head);font-weight:900;font-size:17px;color:var(--ink);margin-bottom:6px;}
   .flow .step .d{font-size:13px;color:var(--ink-mid);line-height:1.5;}
-  .flow .arrow{display:flex;align-items:center;color:var(--accent);font-size:26px;font-weight:900;padding:0 6px;}
+  .flow .arrow{display:flex;align-items:center;color:var(--accent-deep);font-size:26px;font-weight:900;padding:0 6px;}
   /* サイクル（活用の循環） */
   .cycle{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;max-width:1000px;}
   .cycle .node{width:150px;height:150px;border-radius:50%;background:var(--brand-soft);border:2px solid var(--brand);
     display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;}
   .cycle .node b{font-family:var(--head);font-size:16px;color:var(--brand-deep);} .cycle .node span{font-size:12px;color:var(--ink-mid);}
-  .cycle .ar{color:var(--accent);font-size:28px;font-weight:900;}
+  .cycle .ar{color:var(--accent-deep);font-size:28px;font-weight:900;}
   /* タイムライン */
   .timeline{width:100%;max-width:1000px;}
   .timeline .row{display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);}
@@ -107,19 +107,19 @@
   /* 機能グリッド */
   .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;max-width:1040px;}
   .feat .f{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:16px;text-align:center;}
-  .feat .f .ic{width:38px;height:38px;border-radius:10px;background:var(--brand-soft);color:var(--brand-deep);font-family:var(--head);font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;}
+  .feat .f .ic{width:38px;height:38px;border-radius:10px;background:var(--brand-soft);color:var(--brand-deep);font-family:var(--head);font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:13px;}
   .feat .f b{font-size:14px;color:var(--ink);display:block;} .feat .f span{font-size:11.5px;color:var(--ink-mid);}
   /* 悩み→こう頼む */
-  .map{list-style:none;width:100%;max-width:1000px;}
-  .map li{display:flex;align-items:center;gap:14px;font-size:18px;font-weight:600;color:var(--ink);padding:13px 16px;margin-bottom:10px;background:var(--paper);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;}
-  .map li .q{flex:1;} .map li .ar{color:var(--accent);font-weight:900;font-size:20px;} .map li .a{flex:1.3;color:var(--brand-deep);font-weight:700;}
+  .map{list-style:none;width:100%;max-width:1040px;}
+  .map li{display:flex;align-items:center;gap:14px;font-size:16.5px;font-weight:600;color:var(--ink);padding:10px 16px;margin-bottom:8px;background:var(--paper);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;}
+  .map li .q{flex:1;} .map li .ar{color:var(--accent-deep);font-weight:900;font-size:18px;} .map li .a{flex:1.3;color:var(--brand-deep);font-weight:700;}
   /* ステップ */
   .steps{list-style:none;width:100%;max-width:940px;}
   .steps li{font-size:19px;font-weight:600;color:var(--ink);padding:13px 16px 13px 58px;position:relative;margin-bottom:10px;background:var(--paper);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;}
   .steps li .n{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;background:var(--accent);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:900;font-size:15px;box-shadow:0 2px 0 var(--accent-deep);}
   /* プロンプト */
   .prompt{font-family:ui-monospace,Menlo,monospace;font-size:16px;background:var(--ink);color:#ECECEA;border-radius:12px;padding:18px 22px;line-height:1.7;width:100%;max-width:980px;text-align:left;}
-  .prompt .c{color:var(--accent);} .prompt .cm{color:var(--ink-sub);}
+  .prompt .c{color:var(--accent);} .prompt .cm{color:#B9C3D6;}
   /* before/after */
   .ba{display:flex;align-items:center;gap:20px;width:100%;max-width:1040px;}
   .ba .panel{flex:1;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:22px;}
@@ -127,16 +127,13 @@
   .ba .panel .tag{font-family:var(--head);font-weight:900;font-size:13px;border-radius:999px;padding:3px 12px;display:inline-block;margin-bottom:10px;}
   .ba .panel.before .tag{background:var(--line);color:var(--ink-mid);} .ba .panel.after .tag{background:var(--brand);color:#fff;}
   .ba .panel ul{list-style:none;} .ba .panel li{font-size:15px;color:var(--ink);padding:6px 0 6px 22px;position:relative;}
-  .ba .panel.before li::before{content:'×';position:absolute;left:0;color:var(--ink-sub);font-weight:900;}
+  .ba .panel.before li::before{content:'×';position:absolute;left:0;color:var(--ink-mid);font-weight:900;}
   .ba .panel.after li::before{content:'○';position:absolute;left:0;color:var(--brand);font-weight:900;}
-  .ba .mid{color:var(--accent);font-size:34px;font-weight:900;}
+  .ba .mid{color:var(--accent-deep);font-size:34px;font-weight:900;}
   /* FAQ */
   .faq{width:100%;max-width:980px;} .faq .qa{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px;}
   .faq .qa .q{font-family:var(--head);font-weight:900;font-size:17px;color:var(--brand-deep);}
   .faq .qa .q::before{content:'Q. ';color:var(--accent-deep);} .faq .qa .a{font-size:15px;color:var(--ink-mid);margin-top:5px;} .faq .qa .a::before{content:'A. ';color:var(--ink);font-weight:700;}
-  /* 画像/図解プレースホルダ枠 */
-  .imgbox{border:2px dashed var(--brand-line);border-radius:14px;background:var(--brand-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--brand-deep);font-weight:700;text-align:center;padding:18px;}
-  .imgbox .ic{font-size:30px;margin-bottom:6px;} .imgbox small{display:block;color:var(--ink-mid);font-weight:500;font-size:12px;margin-top:4px;}
   /* 注意ボックス */
   .note-box{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:14px;padding:20px 24px;max-width:1000px;}
   .note-box h3{font-family:var(--head);font-weight:900;color:var(--accent-deep);font-size:18px;margin-bottom:8px;}
@@ -148,7 +145,7 @@
   .tldr{display:flex;gap:16px;width:100%;max-width:1040px;}
   .tldr .t{flex:1;background:var(--paper);border:1.5px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:22px 20px;}
   .tldr .t .k{font-family:var(--head);font-weight:900;color:var(--ink);font-size:14px;margin-bottom:7px;letter-spacing:.5px;}
-  .tldr .t p{font-size:17px;color:var(--ink);font-weight:700;line-height:1.5;}
+  .tldr .t p{font-size:16px;color:var(--ink);font-weight:700;line-height:1.55;}
   /* TOC */
   .toc{columns:2;column-gap:48px;width:100%;max-width:980px;list-style:none;}
   .toc li{font-size:18px;font-weight:700;color:var(--ink);padding:9px 0 9px 40px;position:relative;border-bottom:1px solid var(--line);break-inside:avoid;}
@@ -177,23 +174,23 @@
 <div class="slide active"><span class="coin"></span>
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <div class="dots tl"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  <p class="eyebrow">AIエージェントを使いこなす</p>
-  <h1 style="font-size:54px;"><span class="hl">Codex</span> 知らないと損する神機能<br>公式ドキュメントで整理する完全ガイド</h1>
+  <p class="eyebrow">Codexを使いこなす</p>
+  <h1 style="font-size:52px;">【Codex】<span class="hl">知らないと損する</span>神機能<br>AIエージェント版</h1>
   <div class="sep"></div>
-  <p class="lead" style="font-weight:700;">「たまにコードを書かせるだけ」で終わっていませんか。クラウド自動実行からスマホ遠隔操作まで、優先度順に10個を解説します</p>
+  <p class="lead" style="font-weight:700;">3つの疑問に順番に答えていくだけで、Codexという1つの道具を一気通貫で理解できる</p>
   <span class="yen-chip" style="margin-top:20px;">2026年版</span>
   <span class="kick">AIエージェント/Kawaru</span><span class="sno">1</span>
 </div>
 
-<!-- 02 この資料について -->
+<!-- 02 読み方 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <p class="eyebrow">はじめに</p><h2 class="stitle">この資料の読み方</h2>
   <ul class="checks">
-    <li>専門知識がなくても分かるように、日常語と図解でCodexの機能を整理します</li>
-    <li>内容はOpenAIの公式ドキュメントに基づいて構成しています</li>
-    <li>価格やクレジット数など変わりやすい数字は「大まかな傾向」として紹介します。正確な数字は公式サイトでご確認ください</li>
-    <li>仕様は今後変わる可能性があるため、最終確認は公式サイトで行ってください</li>
+    <li>「3つの疑問」に沿って、疑問①→②→③の順番で解説します</li>
+    <li>価格・クレジット数などの数字はすべて目安。正確な最新情報は公式サイトで確認してください</li>
+    <li>研究プレビュー段階の機能を多く含むため、仕様や料金が変わる可能性があります</li>
+    <li>①が土台になって②が理解でき、②の一部を実際に設定したものが③になる——1本の流れです</li>
   </ul>
   <span class="kick">この資料について</span><span class="sno">2</span>
 </div>
@@ -203,486 +200,421 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <p class="eyebrow">CONTENTS</p><h2 class="stitle">この資料の流れ</h2>
   <ul class="toc">
-    <li><span>1</span>Codexとは何か</li>
-    <li><span>2</span>ChatGPTとの違い</li>
-    <li><span>3</span>知らないと損する神機能10選</li>
-    <li><span>4</span>クラウド×スマホ×マルチエージェント</li>
-    <li><span>5</span>GitHub連携とSkills／AGENTS.md</li>
-    <li><span>6</span>自律度・モデル階層・MCP化</li>
-    <li><span>7</span>使い方（初心者基準）</li>
-    <li><span>8</span>もう一歩進んだ使い方とまとめ</li>
+    <li><span>1</span>疑問①：Codexを動かしている3つの土台</li>
+    <li><span>2</span>疑問②：Codex全体は何をしてくれるのか</li>
+    <li><span>3</span>疑問③：今日から何を設定すればいいか</li>
+    <li><span>4</span>今日からの使い方（初心者基準）</li>
+    <li><span>5</span>もう一歩進んだ使い方</li>
+    <li><span>6</span>まとめ</li>
   </ul>
   <span class="kick">目次</span><span class="sno">3</span>
 </div>
 
-<!-- 04 TL;DR -->
+<!-- 04 導入：3つの疑問 -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <h2 class="stitle">この資料で解決する<span class="hl">3つの疑問</span></h2>
+  <div class="cols c3">
+    <div class="card center"><div class="pin">①</div><h3>土台は結局何？</h3><p>AGENTS.md・Skills・MCP——それぞれ何のためにあるの？</p></div>
+    <div class="card center accent"><div class="pin">②</div><h3>全体は何をしてくれる？</h3><p>機能が多すぎて、何から手をつければいいか分からない</p></div>
+    <div class="card center"><div class="pin">③</div><h3>今日から何をする？</h3><p>実際に手を動かして、何を設定すればいいの？</p></div>
+  </div>
+  <p class="lead" style="margin-top:20px;">①が土台になって②が理解でき、②の中の一部を実際に設定したものが③になる——1本の流れでつながっています</p>
+  <span class="kick">3つの疑問</span><span class="sno">4</span>
+</div>
+
+<!-- 05 TL;DR -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <p class="eyebrow">まず3行で</p><h2 class="stitle">結論</h2>
   <div class="tldr">
-    <div class="t"><div class="k">POINT 1</div><p>「ターミナルの補助ツール」から、ChatGPT全体に統合された自律型AIエージェントへ姿を変えています</p></div>
-    <div class="t"><div class="k">POINT 2</div><p>電源を切っていても進む「クラウド自動タスク」と、スマホから確認・承認できる「リモート操作」が特にインパクト大です</p></div>
-    <div class="t"><div class="k">POINT 3</div><p>Claude Codeと同じ「SKILL.md」形式を採用。スキルという資産はツールをまたいで使い回せます</p></div>
+    <div class="t"><div class="k">POINT 1</div><p>Codexは「ターミナルのコーディング補助」だけではない。AGENTS.md（ルール）・Skills（実行できる手順）・MCP（外部接続）という3つの土台の上に、AIエージェントとしての働き方が乗っている</p></div>
+    <div class="t"><div class="k">POINT 2</div><p>土台が分かれば、拡張機能も「バラバラな機能の寄せ集め」ではなく、4つのテーマで一気に見通しがよくなる</p></div>
+    <div class="t"><div class="k">POINT 3</div><p>CodexのSkillsはオープン標準（SKILL.md形式）を採用しており、特定ツールに縛られない組織作りを考える人ほど理解しておく価値がある</p></div>
   </div>
-  <span class="kick">TL;DR</span><span class="sno">4</span>
+  <span class="kick">TL;DR</span><span class="sno">5</span>
 </div>
 
-<!-- 05 問題提起 -->
-<div class="slide"><div class="dots br brand"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <h2 class="stitle">こんな使い方をしていませんか？</h2>
-  <ul class="bullets">
-    <li>Codexを「たまにコードを書かせるだけのターミナルツール」だと思っている</li>
-    <li>クラウドやスマホから操作できることを知らない</li>
-    <li>複数のタスクを並列で進められることに気づいていない</li>
-  </ul>
-  <p class="lead" style="margin-top:18px;">→ その使い方だと、<span class="hl">Codex</span>の活用範囲をかなり狭めてしまっているかもしれません</p>
-  <span class="kick">問題提起</span><span class="sno">5</span>
-</div>
-
-<!-- 06 Codexとは -->
+<!-- 06 そもそもCodexとは何か -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">01</span><h2>Codexとは何か</h2></div>
-  <p style="font-size:19px;line-height:1.85;font-weight:600;max-width:1060px;">Codexは、OpenAIがChatGPTに組み込んでいる<span class="hl">AIエージェントの働き方</span>です。目標やアイデア、やってほしいタスクを伝えると、Codexが必要な情報を集め、実際に手を動かし、使える成果物を作って返してくれます。単発のチャット応答ではなく、プロジェクト単位の作業や、時間のかかる長時間タスクにも対応している点がポイントです。</p>
-  <div class="flow" style="margin-top:28px;">
-    <div class="step"><div class="t">① 伝える</div><div class="d">目標・タスクを言葉で伝える</div></div>
-    <div class="arrow">→</div>
-    <div class="step"><div class="t">② Codexが動く</div><div class="d">情報収集と実際の作業を実行</div></div>
-    <div class="arrow">→</div>
-    <div class="step"><div class="t">③ 受け取る</div><div class="d">使える成果物として返ってくる</div></div>
+  <div class="head-row"><span class="secno">01</span><h2>そもそもCodexとは何か</h2></div>
+  <div class="cols c2" style="align-items:center;">
+    <p style="font-size:19px;line-height:1.85;font-weight:600;">Codexは、OpenAIがChatGPTに組み込んでいる<span class="hl">AIエージェントの働き方</span>です。目標やタスクを伝えると、必要な情報を集め、実際に手を動かし、使える成果物を作って返してくれます。単発のチャット応答ではなく、プロジェクト単位の作業や時間のかかる長時間タスクにも対応します。</p>
+    <div class="note-box"><h3>ChatGPTとの違いを一言で</h3>
+      <ul><li>Codexは「別の製品」ではなく「ChatGPTの開発者向けモード」</li>
+      <li>この上に、これから説明する3つの土台による上乗せ部分が乗っている</li></ul></div>
   </div>
   <span class="kick">Codexとは</span><span class="sno">6</span>
 </div>
 
-<!-- 07 4つの動作環境 -->
+<!-- 07 Codexが動く4つの場所 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">01</span><h2>動く場所は大きく4つ</h2></div>
+  <div class="head-row"><span class="secno">01</span><h2>Codexが動く4つの場所</h2></div>
   <div class="feat">
-    <div class="f"><div class="ic">1</div><b>Codex CLI</b><span>ターミナルで動く</span></div>
-    <div class="f"><div class="ic">2</div><b>IDE拡張</b><span>VS Code/JetBrains/Xcodeなどに組み込み</span></div>
-    <div class="f"><div class="ic">3</div><b>Codexクラウド</b><span>隔離されたリモート環境で並列実行</span></div>
-    <div class="f"><div class="ic">4</div><b>デスクトップアプリ</b><span>ChatGPT内で「Work」⇄「Codex」を切替</span></div>
+    <div class="f"><div class="ic">CLI</div><b>Codex CLI</b><span>ターミナルで動く</span></div>
+    <div class="f"><div class="ic">IDE</div><b>IDE拡張</b><span>VS Code・JetBrains・Xcode等に組み込み</span></div>
+    <div class="f"><div class="ic">Cloud</div><b>Codexクラウド</b><span>隔離されたリモート環境で動く</span></div>
+    <div class="f"><div class="ic">App</div><b>ChatGPTデスクトップアプリ</b><span>通常会話・Work・Codexモードを切替</span></div>
   </div>
-  <p class="ghost">※ デスクトップアプリは単独の「Codexアプリ」ではなく、1つのアプリの中で「ChatGPT Work」（リサーチ・文書作成向け）と「Codex」（ソフトウェア開発向け）を切り替えて使う形になっています</p>
-  <span class="kick">動作環境</span><span class="sno">7</span>
+  <p class="ghost">※ デスクトップアプリは単独の「Codexアプリ」ではなく、1つのアプリの中でモードを切り替えて使う形になっています</p>
+  <span class="kick">4つの動作環境</span><span class="sno">7</span>
 </div>
 
-<!-- 08 料金体系の概要 -->
+<!-- 08 料金の全体像 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">01</span><h2>料金体系の概要</h2></div>
-  <p class="lead" style="margin-bottom:20px;">Codexは単独の別サブスクリプションではなく、既存のChatGPTプランに含まれています</p>
-  <table class="cmp"><thead><tr><th>観点</th><th>Free / Goプラン</th><th>Business / Enterprise以降</th></tr></thead>
-    <tbody>
-    <tr><td>利用の中心</td><td class="yes">ローカル利用（Web・CLI・VS Code拡張・iOSなど）</td><td>ローカル＋クラウドの全機能</td></tr>
-    <tr><td>クラウドでのGitHub連携レビュー</td><td class="no">ー</td><td class="yes">対応</td></tr>
-    <tr><td>Slack連携</td><td class="no">ー</td><td class="yes">対応</td></tr>
-    </tbody></table>
-  <div class="note-box" style="margin-top:18px;">
-    <h3>課金方式の変化（大まかな傾向）</h3>
-    <ul>
-      <li>2026年4月から、メッセージ数基準の課金→実際に消費した入力・出力トークン量に応じた「クレジット」制に切り替わっています</li>
-      <li>モデルは現在GPT-5.6ファミリーが中心で、Sol・Terra・Lunaの3階層。具体的な価格や利用回数の上限は変わりやすいため、正確な数字は公式サイトでご確認ください</li>
-    </ul>
-  </div>
-  <span class="kick">料金体系</span><span class="sno">8</span>
+  <div class="head-row"><span class="secno">01</span><h2>料金の全体像</h2></div>
+  <p style="font-size:18px;font-weight:700;color:var(--ink);margin-bottom:16px;">Codexは単独の別サブスクリプションではなく、既存のChatGPTプラン（Free・Go・Plus・Pro・Business・Edu・Enterprise）全体に含まれています</p>
+  <div class="note-box"><h3>使える範囲の目安</h3>
+    <ul><li>Free / Go：ローカルでの利用が中心（Web・CLI・VS Code拡張・iOS）</li>
+    <li>Business / Enterprise以降：クラウドでのGitHub連携レビューやSlack連携も解放</li></ul></div>
+  <p class="ghost">※ 2026年4月からメッセージ数課金→消費した入力・出力トークン量に応じた「クレジット」制に切り替わっています。具体的な価格や利用回数の上限は変わりやすいため、正確な数字は公式サイトで確認することをおすすめします（目安）</p>
+  <span class="kick">料金</span><span class="sno">8</span>
 </div>
 
-<!-- 09 ChatGPTとの違い -->
+<!-- 09 土台となる3つ overview -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">01</span><h2>ChatGPTとの違い</h2></div>
-  <p class="lead" style="margin-bottom:22px;">一言でまとめると、Codexは「別の製品」ではなく<span class="hl">「ChatGPTの開発者向けモード」</span>です</p>
-  <table class="cmp"><thead><tr><th>上乗せされている部分</th><th>通常のChatGPTチャット</th><th>Codex</th></tr></thead>
-    <tbody>
-    <tr><td>リポジトリごとの実行環境の設定</td><td>ー</td><td class="yes">あり</td></tr>
-    <tr><td>複数タスクを裏側で並列に実行</td><td>想定なし</td><td class="yes">対応</td></tr>
-    <tr><td>GitHub・Linear・Slackとの連携</td><td>ー</td><td class="yes">対応</td></tr>
-    </tbody></table>
-  <span class="kick">ChatGPTとの違い</span><span class="sno">9</span>
-</div>
-
-<!-- 10 神機能10選 イントロ -->
-<div class="slide">
-  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <p class="eyebrow">本題</p><h2 class="stitle"><span class="secno">02</span>知らないと損する神機能10選</h2>
-  <p class="lead" style="margin-bottom:20px;">非エンジニア・経営層にとってインパクトが大きい順に10個を紹介します</p>
-  <div class="feat" style="grid-template-columns:repeat(5,1fr);max-width:1120px;">
-    <div class="f"><div class="ic">①</div><b>クラウド自動タスク</b><span>Automations</span></div>
-    <div class="f"><div class="ic">②</div><b>スマホ遠隔操作</b><span>Remote Connections</span></div>
-    <div class="f"><div class="ic">③</div><b>マルチエージェント編成</b><span>並列ワーカー</span></div>
-    <div class="f"><div class="ic">④</div><b>GitHub自動レビュー</b><span>PR即修正</span></div>
-    <div class="f"><div class="ic">⑤</div><b>Skills</b><span>SKILL.md</span></div>
-    <div class="f"><div class="ic">⑥</div><b>AGENTS.md階層</b><span>優先ルール</span></div>
-    <div class="f"><div class="ic">⑦</div><b>自律度の安全ダイヤル</b><span>サンドボックス</span></div>
-    <div class="f"><div class="ic">⑧</div><b>モデル階層</b><span>Sol/Terra/Luna</span></div>
-    <div class="f"><div class="ic">⑨</div><b>MCPサーバー化</b><span>子エージェント化</span></div>
-    <div class="f"><div class="ic">⑩</div><b>GitHub Action</b><span>CI組み込み</span></div>
-  </div>
-  <span class="kick">神機能10選・全体像</span><span class="sno">10</span>
-</div>
-
-<!-- 11 ①クラウド自動タスク＆Automations -->
-<div class="slide">
-  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>① クラウド自動タスク＆Automations</h2></div>
-  <p class="lead" style="margin-bottom:16px;">隔離されたリモート環境でコーディングタスクを並列実行できる仕組みです</p>
-  <div class="cols c2" style="align-items:stretch;">
-    <ul class="checks" style="max-width:none;">
-      <li>ローカルPCのリソースを一切使わない</li>
-      <li>GitHubのPR・Issue、Linear issue、Slackのチャンネル・スレッドからも起動できる</li>
-      <li>結果はdiff（変更差分）と要約というかたちで返ってくる</li>
-    </ul>
-    <div class="flow" style="max-width:none;">
-      <div class="step"><div class="t">トリガー</div><div class="d">GitHub/Linear/Slack</div></div>
-      <div class="arrow">→</div>
-      <div class="step"><div class="t">クラウド実行</div><div class="d">並列でタスクを処理</div></div>
-      <div class="arrow">→</div>
-      <div class="step"><div class="t">受け取る</div><div class="d">diff＋要約</div></div>
-    </div>
-  </div>
-  <div class="note-box" style="margin-top:18px;">
-    <h3>Automationsでできること</h3>
-    <ul>
-      <li>プロンプト・任意のスキル・実行スケジュールをセットで登録できる</li>
-      <li>毎日・毎週の実行だけでなく「毎月1日の朝9時」のような複雑な繰り返しルール（RRULE形式）も組める</li>
-    </ul>
-  </div>
-  <span class="kick">①クラウド自動タスク</span><span class="sno">11</span>
-</div>
-
-<!-- 12 ①の注意点 -->
-<div class="slide">
-  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>①の注意点：電源との関係</h2></div>
-  <p class="lead" style="margin-bottom:20px;">ここで覚えておきたい注意点が1つあります</p>
-  <table class="cmp"><thead><tr><th>観点</th><th>ChatGPTのWeb/アプリから起動</th><th>デスクトップアプリでローカル紐づけ</th></tr></thead>
-    <tbody>
-    <tr><td>動作場所</td><td class="yes">完全にクラウド上</td><td>ローカルPC上</td></tr>
-    <tr><td>PCの電源</td><td class="yes">切っていても動く</td><td class="no">起動し続けている必要がある</td></tr>
-    </tbody></table>
-  <p class="ghost">この違いを知らずに「自動化を設定したはずなのに動いていなかった」と困惑するケースは起こりやすいポイントです</p>
-  <span class="kick">①の注意点</span><span class="sno">12</span>
-</div>
-
-<!-- 13 ②スマホから遠隔操作 -->
-<div class="slide">
-  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>② スマホからCodexを遠隔操作</h2></div>
-  <p class="lead" style="margin-bottom:16px;">外出先のスマホから、自宅や職場のPCで動いているCodexの作業を確認・操作できる機能です</p>
-  <div class="cols c2" style="align-items:stretch;">
-    <ul class="checks" style="max-width:none;">
-      <li>ホスト機（Mac／Windows）のスクリーンショット・ターミナル出力・diff・テスト結果を確認できる</li>
-      <li>保留中のコマンドを承認・却下、モデル切替、新タスク開始もできる</li>
-      <li>認証情報・ファイル・権限はホスト機側に残ったまま。通信はセキュアな中継層を経由する</li>
-    </ul>
-    <div class="flow" style="max-width:none;">
-      <div class="step"><div class="t">ホスト機</div><div class="d">PCでCodexが作業中</div></div>
-      <div class="arrow">→</div>
-      <div class="step"><div class="t">QRペアリング</div><div class="d">ホスト表示→スマホで読取</div></div>
-      <div class="arrow">→</div>
-      <div class="step"><div class="t">スマホ</div><div class="d">確認・承認・操作</div></div>
-    </div>
-  </div>
-  <div class="note-box" style="margin-top:18px;">
-    <h3>発展してきた機能</h3>
-    <ul>
-      <li>もともとはCodex専用・macOSホスト限定の試験的な機能としてスタート</li>
-      <li>その後Windowsホストにも対応し、Codexに限らずChatGPTデスクトップアプリ全体を操作できる「Remote connections」に発展している</li>
-    </ul>
-  </div>
-  <span class="kick">②スマホ遠隔操作</span><span class="sno">13</span>
-</div>
-
-<!-- 14 ③マルチエージェント編成 -->
-<div class="slide">
-  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>③ マルチエージェント編成</h2></div>
-  <p class="lead" style="margin-bottom:18px;">「並列でやって」と頼むだけで、Codexが複数のAI作業者を自動的に立ち上げて仕事を割り振ってくれます</p>
+  <p class="eyebrow">疑問①のこたえ</p><h2 class="stitle">土台となる<span class="hl">3つ</span></h2>
   <div class="cols c3">
-    <div class="card center"><div class="pin">D</div><h3>default</h3><p>汎用的な役割。特に指定がなければこれが使われる</p></div>
-    <div class="card center accent"><div class="pin">W</div><h3>worker</h3><p>実装や修正に特化した役割</p></div>
-    <div class="card center"><div class="pin">E</div><h3>explorer</h3><p>読み取り中心でコードベースを探索する役割</p></div>
+    <div class="card center"><div class="pin">①</div><h3>ルールを持ち込む</h3><p>AGENTS.md</p></div>
+    <div class="card center accent"><div class="pin">②</div><h3>知見を移植する</h3><p>Skills</p></div>
+    <div class="card center"><div class="pin">③</div><h3>外部と繋ぐ</h3><p>MCP</p></div>
   </div>
-  <div class="note-box" style="margin-top:18px;">
-    <h3>覚えておきたいポイント</h3>
-    <ul>
-      <li>`.codex/agents/`（プロジェクト単位）や`~/.codex/agents/`（個人単位）にTOML形式で定義。モデル・推論の深さ・サンドボックス・使えるMCPサーバーを役割ごとに上書きできる</li>
-      <li>明示的に「並列でエージェントを立ち上げて」と頼んだときだけ複数スレッドが立ち上がる（自動で委任してくれるのは最上位のChatGPT Ultraプランのみ）</li>
-      <li>実験的な`spawn_agents_on_csv`なら、CSVの1行につき1体のワーカーを割り当てられる</li>
-    </ul>
-  </div>
-  <span class="kick">③マルチエージェント編成</span><span class="sno">14</span>
+  <p class="lead" style="margin-top:18px;">バラバラに見えるこの3つを、1つのセットとして理解します</p>
+  <span class="kick">3つの土台</span><span class="sno">9</span>
 </div>
 
-<!-- 15 ④GitHub自動レビュー -->
+<!-- 10 土台①AGENTS.md 階層 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>④ GitHub自動レビュー＋その場で修正依頼</h2></div>
-  <div class="cols c2" style="align-items:stretch;">
-    <ul class="checks" style="max-width:none;">
-      <li>PRに「@codex review」とコメント、または設定で「Automatic reviews」をオンにすると新規PRで自動レビューが走る</li>
-      <li>既定では重大度の高い問題（P0・P1）だけを表示し、些細な指摘でコメント欄が埋まらない配慮がされている</li>
-      <li>AGENTS.mdに独自の重大度ルールを書けば、リポジトリ単位で厳しさを調整できる</li>
-    </ul>
-    <div class="flow" style="max-width:none;">
-      <div class="step"><div class="t">PR作成</div><div class="d">自動でレビューが起動</div></div>
-      <div class="arrow">→</div>
-      <div class="step"><div class="t">指摘（P0/P1）</div><div class="d">重大な問題だけ表示</div></div>
-      <div class="arrow">→</div>
-      <div class="step"><div class="t">修正依頼</div><div class="d">@codex fix で修正コミットまで</div></div>
-    </div>
-  </div>
-  <p class="ghost">GitHubの画面を離れることなく「指摘を受ける→直してもらう→確認する」という一連の流れが完結します</p>
-  <span class="kick">④GitHub自動レビュー</span><span class="sno">15</span>
-</div>
-
-<!-- 16 ⑤Skills(SKILL.md) -->
-<div class="slide">
-  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>⑤ Skills — 「SKILL.md」形式のスキル</h2></div>
-  <ul class="checks">
-    <li>必須の`SKILL.md`（名前と説明を記したYAML形式のヘッダー）に加え、任意で`scripts/`・`references/`・`assets/`を持てる。基本フォーマットはClaude Codeと同じ</li>
-    <li>`SKILL.md`はAnthropicが公開したオープンな仕様で、公開から短期間のうちにMicrosoftやOpenAIなど複数のツールが採用したと報じられている</li>
-    <li>起動時は各スキルの名前・説明・保存場所だけを先に読み込み（コンテキストの目安2%程度）、選ばれたスキルの本文は必要なときに読み込む</li>
-  </ul>
-  <div class="note-box" style="margin-top:14px;">
-    <h3>Codex独自の拡張と留意点</h3>
-    <ul>
-      <li>`agents/openai.yaml`で表示名やアイコンを設定できる／`allow_implicit_invocation: false`で「明示的に呼び出したときだけ発動」に固定できる</li>
-      <li>2025年12月に実験的機能として登場した経緯があり、正式な安定版とは明言されていないため、今後仕様が変わる可能性がある</li>
-    </ul>
-  </div>
-  <span class="kick">⑤Skills(SKILL.md)</span><span class="sno">16</span>
-</div>
-
-<!-- 17 ⑥AGENTS.mdの階層構造 -->
-<div class="slide">
-  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>⑥ AGENTS.mdの階層構造</h2></div>
-  <p class="lead" style="margin-bottom:16px;">起動のたびに、見つかった`AGENTS.md`をすべて1つのプロンプトへつなぎ合わせます</p>
-  <ul class="steps">
-    <li><span class="n">1</span>個人設定（`~/.codex/AGENTS.md`）</li>
-    <li><span class="n">2</span>Gitリポジトリのルート</li>
-    <li><span class="n">3</span>途中の各ディレクトリ</li>
-    <li><span class="n">4</span>今作業しているディレクトリ（後ろに連結されるほど実質優先）</li>
-  </ul>
-  <div class="note-box" style="margin-top:14px;">
-    <ul>
-      <li>合計サイズが既定で32KiBを超えると、それ以降のファイルは静かに読み込まれなくなる</li>
-      <li>`AGENTS.override.md`という特別なファイル名を使えば、元の`AGENTS.md`を書き換えずに一時的な上書きルールを差し込める</li>
-    </ul>
-  </div>
-  <span class="kick">⑥AGENTS.md階層</span><span class="sno">17</span>
-</div>
-
-<!-- 18 ⑦自律度の安全ダイヤル -->
-<div class="slide">
-  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>⑦ 自律度の安全ダイヤル</h2></div>
-  <p class="lead" style="margin-bottom:16px;">「どこまでAIに勝手にやらせるか」を細かく調整できる安全装置です</p>
-  <div class="cols c2" style="align-items:stretch;">
-    <div class="card">
-      <h3>ローカル環境</h3>
-      <p>read-only（閲覧のみ）／workspace-write（読み書き・既定値）／danger-full-access（制限なし）の3段階のサンドボックスと、承認ポリシー（未信頼／要求時のみ／確認なし）を組み合わせる。macOSはSeatbelt、Linux／WSL2はBubblewrap、WindowsはWindows Sandboxで隔離</p>
-    </div>
-    <div class="card accent">
-      <h3>クラウドタスク側</h3>
-      <p>コードを編集中のインターネットアクセスは既定でオフ。必要な場合だけ「制限あり」または「無制限」を選べ、有効化時は常にプロキシ経由。環境変数の秘密情報はセットアップ中だけ復号し、エージェントが書き始める前に消去する（プロンプトインジェクション対策）</p>
-    </div>
-  </div>
-  <span class="kick">⑦自律度の安全ダイヤル</span><span class="sno">18</span>
-</div>
-
-<!-- 19 ⑧Sol/Terra/Lunaモデル階層 -->
-<div class="slide">
-  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>⑧ Sol／Terra／Lunaモデル階層</h2></div>
-  <div class="cols c3">
-    <div class="card center"><div class="pin">S</div><h3>Sol</h3><p>難しい案件や重要度の高いタスク向けの最上位モデル</p></div>
-    <div class="card center accent"><div class="pin">T</div><h3>Terra</h3><p>日常使いに向くバランス型</p></div>
-    <div class="card center"><div class="pin">L</div><h3>Luna</h3><p>大量の定型タスクを高速・低コストでこなす</p></div>
-  </div>
-  <p class="lead" style="margin-top:16px;">推論の深さ（エフォート）もLow・Medium（既定）・High・Extra High・Max・Ultraから選べます（最上位のUltraを選んだときだけ複数エージェントへの自動委任が有効になります）</p>
-  <div class="note-box" style="margin-top:12px;">
-    <h3>課金の目安（大まかな傾向）</h3>
-    <ul>
-      <li>2026年4月からメッセージ数課金→トークン消費に応じた「クレジット」制に切り替え</li>
-      <li>公式のレートカードによると、Solは入力トークン100万あたり125クレジット、出力は750クレジットが目安とされ、Lunaは入力25・出力150クレジットが目安。モデル間の価格差はかなり大きい。具体的なドル換算や利用可能回数は変わりやすいため、正確な最新情報は公式サイトでご確認ください</li>
-    </ul>
-  </div>
-  <span class="kick">⑧モデル階層</span><span class="sno">19</span>
-</div>
-
-<!-- 20 ⑨CodexがMCPサーバーになる -->
-<div class="slide">
-  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>⑨ Codex自身がMCPサーバーになる</h2></div>
-  <p class="lead" style="margin-bottom:20px;">外部のツールを「使う側」だけでなく、他のAIエージェントから「呼び出される側」としても動かせます</p>
+  <div class="head-row"><span class="secno">01</span><h2>土台① ルールを持ち込む — AGENTS.md</h2></div>
+  <p style="font-size:17px;color:var(--ink);font-weight:600;margin-bottom:20px;">Codexは起動のたびに、個人設定から始まり、Gitリポジトリのルートから作業ディレクトリまでの各階層にあるAGENTS.mdを探し、見つかったものをすべて1つのプロンプトへとつなぎ合わせます。</p>
   <div class="flow">
-    <div class="step"><div class="t">① 実行</div><div class="d">`codex mcp-server`を起動</div></div>
+    <div class="step"><div class="t">個人設定</div><div class="d">~/.codex/AGENTS.md</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="t">② codexツール</div><div class="d">新セッション開始・設定を受付</div></div>
+    <div class="step"><div class="t">リポジトリルート</div><div class="d">チーム共通のルール</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="t">③ codex-replyツール</div><div class="d">スレッドIDで続きから再開</div></div>
+    <div class="step"><div class="t">作業ディレクトリ</div><div class="d">深い階層ほど優先</div></div>
   </div>
-  <p class="ghost">別のオーケストレーター役のAIがCodexを子エージェントとして呼び出す、マルチエージェント構成を組める。「Codexを自社のAIパイプラインの部品として組み込む」という発想の起点になる機能です</p>
-  <span class="kick">⑨MCPサーバー化</span><span class="sno">20</span>
+  <p class="ghost">※ 後ろに連結されるファイルほど（＝今作業している場所に近い階層ほど）実質的に優先される、という明確なルールがあります</p>
+  <span class="kick">AGENTS.mdの階層</span><span class="sno">10</span>
 </div>
 
-<!-- 21 ⑩GitHub Action -->
+<!-- 11 土台①AGENTS.md 落とし穴 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>⑩ GitHub Actionでパイプラインに埋め込む</h2></div>
+  <div class="head-row"><span class="secno">01</span><h2>AGENTS.mdの落とし穴と応用</h2></div>
   <ul class="checks">
-    <li>OpenAI公式配布のGitHub Action（openai/codex-action@v1）で、CIパイプラインの中にCodexを組み込める</li>
-    <li>PRコメントで都度呼び出す対話的レビューボットとは別に、「テストに通らなければマージさせない」といった自動ゲートとして使える</li>
-    <li>コードレビュー・品質チェック・リリース準備のような定型作業を毎回自動実行できる</li>
-    <li>認証はAPIキーで行い、既定では権限を絞った安全な実行方式が採用されている</li>
+    <li>合計サイズが既定で32KiBを超えると、それ以降のファイルは静かに読み込まれなくなる</li>
+    <li>「チーム全体の一般ルールより優先させたい指示は、より深い階層に置く」という設計方針</li>
+    <li><code>AGENTS.override.md</code>という特別なファイル名で、元のAGENTS.mdを書き換えずに一時的・チーム単位の上書きルールを差し込める</li>
   </ul>
-  <p class="ghost">技術チームを抱える組織であれば、開発フローに恒常的に組み込む価値のある機能です</p>
-  <span class="kick">⑩GitHub Action</span><span class="sno">21</span>
+  <p class="lead" style="margin-top:14px;">AGENTS.mdは、Codexという素の状態のAIに、自分（自社）なりの型を持ち込むための仕組みです</p>
+  <span class="kick">落とし穴</span><span class="sno">11</span>
 </div>
 
-<!-- 22 10選ふりかえり -->
+<!-- 12 土台②Skills 概要 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <h2 class="stitle">10の機能、もう一度おさらい</h2>
-  <div class="feat" style="grid-template-columns:repeat(5,1fr);max-width:1120px;">
-    <div class="f"><div class="ic">①</div><b>電源不要で進む</b><span>クラウド自動タスク</span></div>
-    <div class="f"><div class="ic">②</div><b>外出先から操作</b><span>スマホ遠隔操作</span></div>
-    <div class="f"><div class="ic">③</div><b>複数タスク並列</b><span>マルチエージェント</span></div>
-    <div class="f"><div class="ic">④</div><b>レビューが自動</b><span>GitHub連携</span></div>
-    <div class="f"><div class="ic">⑤</div><b>スキルを使い回す</b><span>SKILL.md</span></div>
-    <div class="f"><div class="ic">⑥</div><b>ルールを階層化</b><span>AGENTS.md</span></div>
-    <div class="f"><div class="ic">⑦</div><b>安全度を調整</b><span>サンドボックス</span></div>
-    <div class="f"><div class="ic">⑧</div><b>コストと精度両立</b><span>モデル階層</span></div>
-    <div class="f"><div class="ic">⑨</div><b>子エージェント化</b><span>MCPサーバー</span></div>
-    <div class="f"><div class="ic">⑩</div><b>CIに自動ゲート</b><span>GitHub Action</span></div>
+  <div class="head-row"><span class="secno">01</span><h2>土台② 知見を移植する — Skills</h2></div>
+  <div class="cols c2" style="align-items:center;">
+    <p style="font-size:17px;line-height:1.8;font-weight:600;">AGENTS.mdが「常に守ってほしいルール」だとすれば、Skillsは<span class="hl">「特定の作業のときだけ呼び出す、実行できる手順」</span>です。必須のSKILL.md（名前と説明を記したYAML形式のヘッダー）に加えて、任意で scripts/・references/・assets/ といったフォルダを持てます。</p>
+    <div class="note-box"><h3>オープン標準という価値</h3>
+      <ul><li>SKILL.mdはAnthropicが公開したオープンな仕様</li>
+      <li>公開から短期間でMicrosoftやOpenAIなど複数のツールが採用したと報じられている</li>
+      <li>Claude Codeが使っているSKILL.mdと基本フォーマットは同じで、Codex用に作ったスキルは他のAIコーディングツールでもほぼそのまま使い回せる可能性が高い</li></ul></div>
   </div>
-  <span class="kick">10選ふりかえり</span><span class="sno">22</span>
+  <span class="kick">Skillsとは</span><span class="sno">12</span>
 </div>
 
-<!-- 23 使い方イントロ -->
+<!-- 13 土台②Skills 読み込み -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <p class="eyebrow">初心者基準</p><h2 class="stitle"><span class="secno">03</span>使い方</h2>
-  <p class="lead">「結局何から試せばいいのか」という人向けに、次のページから悩みベースの対応表をまとめます</p>
-  <span class="kick">使い方・イントロ</span><span class="sno">23</span>
-</div>
-
-<!-- 24 悩み→こう頼む① -->
-<div class="slide">
-  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">03</span><h2>こんな悩み → こう頼むだけ①</h2></div>
-  <ul class="map">
-    <li><span class="q">決まった作業を毎日・毎週自動でやってほしい</span><span class="ar">→</span><span class="a">Automationsで、プロンプトとスケジュールをセットで登録する</span></li>
-    <li><span class="q">外出先でも作業の進み具合を確認したい</span><span class="ar">→</span><span class="a">Remote Connectionsでホスト機とスマホをペアリングする</span></li>
-    <li><span class="q">複数の作業を同時に進めてほしい</span><span class="ar">→</span><span class="a">「並列でエージェントを立ち上げて進めてください」と明示的に頼む</span></li>
+  <div class="head-row"><span class="secno">01</span><h2>Skillsの読み込みとカスタム設定</h2></div>
+  <ul class="checks">
+    <li>起動時は各スキルの名前・説明・保存場所だけを先読み（コンテキストの目安2%程度に抑制）</li>
+    <li>実際に選ばれたスキルの本文は、必要になったタイミングで読み込む</li>
+    <li><code>agents/openai.yaml</code>で表示名やアイコンを設定できる</li>
+    <li><code>allow_implicit_invocation: false</code>で「明示的に呼び出したときだけ発動」する専用モードに固定できる</li>
   </ul>
-  <span class="kick">悩み→依頼①</span><span class="sno">24</span>
+  <p class="ghost">※ 2025年12月に実験的機能として登場した経緯があり、現在もより整った設定体系に置き換わっている途中。正式な安定版とは明言されていないため、今後仕様が変わる可能性がある機能として捉えるのが安全です</p>
+  <span class="kick">Skillsの仕組み</span><span class="sno">13</span>
 </div>
 
-<!-- 25 悩み→こう頼む② -->
+<!-- 14 土台③MCP 外部と繋ぐ -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">03</span><h2>こんな悩み → こう頼むだけ②</h2></div>
-  <ul class="map">
-    <li><span class="q">プルリクエストのレビューを毎回手動でやるのが大変</span><span class="ar">→</span><span class="a">設定で「Automatic reviews」をオンにする</span></li>
-    <li><span class="q">チーム共通のルールと自分の作業ディレクトリのルールを分けたい</span><span class="ar">→</span><span class="a">チーム共通ルールは上の階層に、個別ルールはより深い階層のAGENTS.mdに書く</span></li>
-    <li><span class="q">AIにどこまで任せていいか不安</span><span class="ar">→</span><span class="a">サンドボックスモードを「read-only」から始めて、慣れてきたら「workspace-write」に広げる</span></li>
+  <div class="head-row"><span class="secno">01</span><h2>土台③ 外部と繋ぐ — MCP</h2></div>
+  <p style="font-size:17px;color:var(--ink);font-weight:600;margin-bottom:16px;">MCP（Model Context Protocol）は、AIと外部サービスを繋ぐための共通規格です。設定はTOML形式で、グローバルは <code>~/.codex/config.toml</code>、プロジェクト単位は信頼済みプロジェクト限定で <code>.codex/config.toml</code> に書きます。</p>
+  <div class="prompt"><span class="cm"># 外部サービスのMCPサーバーを追加</span><br><span class="c">&gt;</span> codex mcp add &lt;name&gt; [options] -- &lt;command&gt;</div>
+  <ul class="checks" style="margin-top:16px;">
+    <li>ChatGPTデスクトップアプリ・Codex CLI・IDE拡張が同じ設定ファイルを共有</li>
+    <li>ツールごとの許可・拒否リストや承認モードといったガバナンス機構も持つ</li>
   </ul>
-  <span class="kick">悩み→依頼②</span><span class="sno">25</span>
+  <span class="kick">MCPとは</span><span class="sno">14</span>
 </div>
 
-<!-- 26 まずはここから -->
+<!-- 15 土台③MCP Codex自身がサーバーになる -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <h2 class="stitle">まずはここから</h2>
-  <p class="lead" style="margin-bottom:18px;">まずは①のクラウド自動タスクと②のリモート操作から触ってみるのがおすすめです</p>
-  <ul class="checks" style="max-width:800px;">
-    <li>難しい設定を覚える必要はありません</li>
-    <li>普段お願いしていることを、そのまま自然な言葉で伝えるところから始められます</li>
-  </ul>
-  <span class="kick">まずはここから</span><span class="sno">26</span>
+  <div class="head-row"><span class="secno">01</span><h2>Codex自身がMCPサーバーになる</h2></div>
+  <div class="cols c2">
+    <div class="card"><h3>使う側</h3><p>CodexがMCPクライアントとして、GitHub・Slack・Linearなどの外部サービスを呼び出す</p></div>
+    <div class="card accent"><h3>呼ばれる側</h3><p><code>codex mcp-server</code> コマンドで、Codex自身が他のAIエージェントから「呼び出される側」のMCPサーバーとしても振る舞える</p></div>
+  </div>
+  <p class="lead" style="margin-top:18px;">別のオーケストレーター役のAIが、Codexを子エージェントの1つとして呼び出す——マルチエージェント構成を組む発想の起点になる機能です</p>
+  <span class="kick">MCPサーバー化</span><span class="sno">15</span>
 </div>
 
-<!-- 27 もう一歩進んだ使い方イントロ -->
+<!-- 16 なぜこの3つが土台なのか -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <p class="eyebrow">組織での本格活用</p><h2 class="stitle"><span class="secno">04</span>もう一歩進んだ使い方</h2>
-  <p class="lead" style="margin-bottom:20px;">組織としてCodexを本格的に活用する段階に進んだら、次の3点を押さえておくと設計がぶれません</p>
+  <p class="eyebrow">疑問①のまとめ</p><h2 class="stitle">なぜこの3つが<span class="hl">土台</span>なのか</h2>
+  <p class="lead" style="max-width:980px;font-size:22px;font-weight:700;color:var(--ink);">ルール（AGENTS.md）・知見（Skills）・外部接続（MCP）——この3つが揃うと、Codexは「毎回ゼロから指示を聞くだけの存在」から「自分たちの型を持ち、実行可能な知見を蓄え、外の世界と繋がって動ける存在」に変わります。</p>
+  <span class="badge" style="margin-top:22px;">ここから先の拡張機能は、すべてこの土台をどう広げるかという話 → 2章へ</span>
+  <span class="kick">1章のまとめ</span><span class="sno">16</span>
+</div>
+
+<!-- 17 2章 overview -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <p class="eyebrow">疑問②のこたえ</p><h2 class="stitle">Codex全体を<span class="hl">4つのテーマ</span>で理解する</h2>
+  <div class="cols c4">
+    <div class="card center"><div class="pin">A</div><h3 style="font-size:17px;">任せる範囲を広げる</h3><p>クラウド自動タスク／マルチエージェント編成</p></div>
+    <div class="card center accent"><div class="pin">B</div><h3 style="font-size:17px;">仕上げの質を上げる</h3><p>GitHub自動レビュー／GitHub Action</p></div>
+    <div class="card center"><div class="pin">C</div><h3 style="font-size:17px;">使える場所を広げる</h3><p>Remote Connections</p></div>
+    <div class="card center accent"><div class="pin">D</div><h3 style="font-size:17px;">安全に・賢く使う</h3><p>サンドボックス／モデル階層</p></div>
+  </div>
+  <p class="lead" style="margin-top:18px;">土台の3つの上に、この4方向へ機能が広がっています</p>
+  <span class="kick">4つのテーマ</span><span class="sno">17</span>
+</div>
+
+<!-- 18 任せる範囲(1) クラウド自動タスク基本 -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <div class="head-row"><span class="secno">02</span><h2>任せる範囲を広げる（1）クラウド自動タスク</h2></div>
+  <p style="font-size:17px;color:var(--ink);font-weight:600;margin-bottom:18px;">Codexクラウドは、隔離されたリモート環境でコーディングタスクを並列実行できる仕組みです。ローカルPCのリソースを一切使わず、次のような場所からタスクを起動できます。</p>
   <div class="cols c3">
-    <div class="card center"><div class="pin">1</div><h3>AGENTS.md階層設計</h3><p>全社共通と個別ルールを階層で分ける</p></div>
-    <div class="card center accent"><div class="pin">2</div><h3>サンドボックス使い分け</h3><p>作業の重要度に応じて自律度を調整する</p></div>
-    <div class="card center"><div class="pin">3</div><h3>モデル階層の使い分け</h3><p>作業の性質でSol/Terra/Lunaを選ぶ</p></div>
+    <div class="card center"><h3>GitHub</h3><p>プルリクエスト・Issueから起動</p></div>
+    <div class="card center"><h3>Linear</h3><p>issueから起動</p></div>
+    <div class="card center"><h3>Slack</h3><p>チャンネル・スレッドから起動</p></div>
   </div>
-  <span class="kick">もう一歩・イントロ</span><span class="sno">27</span>
+  <span class="kick">クラウド自動タスク(1)</span><span class="sno">18</span>
 </div>
 
-<!-- 28 AGENTS.md階層設計を意識する -->
+<!-- 19 Automations詳細+注意 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">04</span><h2>1. AGENTS.mdの階層設計を意識する</h2></div>
-  <p class="lead" style="margin-bottom:18px;">全社共通のルールはリポジトリのルートに、チームやプロジェクト固有のルールはより深い階層に置く、という原則を守ります</p>
+  <div class="head-row"><span class="secno">02</span><h2>クラウド自動タスク — Automations</h2></div>
+  <p style="font-size:17px;color:var(--ink);font-weight:600;margin-bottom:16px;">「Automations」機能を使えば、プロンプトと任意のスキル、実行スケジュールをセットで登録できます。「毎月1日の朝9時」のような複雑な繰り返しルール（RRULE形式）も組めます。</p>
+  <div class="note-box"><h3>覚えておきたい注意点</h3>
+    <ul><li>ChatGPTのWeb・アプリから起動したAutomationは完全にクラウド上で実行されるため、パソコンの電源が入っていなくても動く</li>
+    <li>デスクトップアプリでローカルのプロジェクトに紐づけたAutomationは、パソコンが起動し続けている必要がある</li></ul></div>
+  <span class="kick">クラウド自動タスク(2)</span><span class="sno">19</span>
+</div>
+
+<!-- 20 マルチエージェント編成 基本 -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <div class="head-row"><span class="secno">02</span><h2>任せる範囲を広げる（2）マルチエージェント編成</h2></div>
+  <p style="font-size:16.5px;color:var(--ink);font-weight:600;margin-bottom:16px;">「並列でやって」と頼むだけで、Codexが複数のAI作業者を自動的に立ち上げて仕事を割り振ってくれます。<code>.codex/agents/</code>（プロジェクト単位）や <code>~/.codex/agents/</code>（個人単位）にTOML形式のファイルを置くことで、役割ごとのカスタムAIエージェントを定義できます。</p>
+  <div class="cols c3">
+    <div class="card center"><div class="pin">D</div><h3>default</h3><p>汎用的な役割</p></div>
+    <div class="card center accent"><div class="pin">W</div><h3>worker</h3><p>実装や修正に特化</p></div>
+    <div class="card center"><div class="pin">E</div><h3>explorer</h3><p>読み取り中心でコードベースを探索</p></div>
+  </div>
+  <span class="kick">マルチエージェント(1)</span><span class="sno">20</span>
+</div>
+
+<!-- 21 マルチエージェント 注意点+CSV -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <div class="head-row"><span class="secno">02</span><h2>マルチエージェント編成の注意点</h2></div>
+  <div class="note-box"><h3>自動では並列化されない</h3>
+    <ul><li>「1件ずつエージェントを立ち上げて並列でやって」のように明示的に頼んで初めて、複数のスレッドが立ち上がる</li>
+    <li>全員の結果を待ってから1つにまとめて報告してくれる</li>
+    <li>自動で委任してくれるのは、推論の深さを最上位の「Ultra」に設定した場合のみ（Ultraは推論エフォートの1段階で、契約プランの名称ではない）</li></ul></div>
+  <p class="ghost">※ さらに実験的な機能として、CSVファイルの1行につき1体のワーカーを立ち上げて処理を割り振る <code>spawn_agents_on_csv</code> もあります</p>
+  <span class="kick">マルチエージェント(2)</span><span class="sno">21</span>
+</div>
+
+<!-- 22 GitHub自動レビュー -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <div class="head-row"><span class="secno">02</span><h2>仕上げの質を上げる（1）GitHub自動レビュー</h2></div>
+  <p style="font-size:17px;color:var(--ink);font-weight:600;margin-bottom:16px;">プルリクエストに「@codex review」とコメントするか、設定で「Automatic reviews」をオンにしておくと、新しいプルリクエストが作られるたびに自動レビューが走ります。既定では重大度の高い問題（P0・P1）だけを表示します。</p>
   <ul class="checks">
-    <li>この原則を守ることで、後から矛盾したルールが増えていくのを防げます</li>
+    <li>AGENTS.mdに「誤字はP0として扱う」のような独自の重大度ルールを書けば、リポジトリ・ディレクトリ単位でレビューの厳しさを調整できる</li>
+    <li>「@codex fix the P1 issue」とコメントすると、そのPRを文脈としたクラウドタスクが起動し、修正コミットまで自動で積んで返してくれる</li>
   </ul>
-  <span class="kick">AGENTS.md階層設計</span><span class="sno">28</span>
+  <span class="kick">GitHub自動レビュー</span><span class="sno">22</span>
 </div>
 
-<!-- 29 サンドボックスと承認ポリシーの使い分け -->
+<!-- 23 GitHub Action -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">04</span><h2>2. サンドボックスと承認ポリシーの使い分け</h2></div>
-  <p class="lead" style="margin-bottom:18px;">サンドボックスと承認ポリシーの組み合わせを、作業の重要度に応じて使い分けます</p>
+  <div class="head-row"><span class="secno">02</span><h2>仕上げの質を上げる（2）GitHub Action</h2></div>
+  <p style="font-size:17px;color:var(--ink);font-weight:600;margin-bottom:16px;">自動レビューをCIパイプラインの中に恒常的に組み込めるのがGitHub Actionです。OpenAIが公式に配布している <code>openai/codex-action@v1</code> を使うと、「テストに通らなければマージさせない」といった自動ゲートとして、コードレビューや品質チェック、リリース準備のような定型作業を毎回自動で実行させられます。</p>
+  <div class="note-box"><h3>位置づけ</h3>
+    <ul><li>プルリクエストへのコメントで都度呼び出す対話的なレビューボットとは別物</li>
+    <li>常時稼働の品質ゲートという位置づけ</li></ul></div>
+  <span class="kick">GitHub Action</span><span class="sno">23</span>
+</div>
+
+<!-- 24 Remote Connections -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <div class="head-row"><span class="secno">02</span><h2>使える場所を広げる — Remote Connections</h2></div>
+  <p style="font-size:16.5px;color:var(--ink);font-weight:600;margin-bottom:16px;">自宅や職場のパソコンで動いているCodexの作業を、外出先のスマホからリアルタイムに確認・操作できるのがRemote Connectionsです。ホスト機（Mac／Windows）のスクリーンショットやターミナル出力、diff、テスト結果を見て、保留中のコマンドの承認・却下やモデル切り替え、新しいタスクの開始もできます。</p>
   <ul class="checks">
-    <li>探索や調査だけを任せる場面では読み取り専用にとどめる</li>
-    <li>実際にコードを書かせる場面だけ、ワークスペース内の読み書きを許可する</li>
-    <li>このメリハリをつけることで、自律性と安全性の両立がしやすくなります</li>
+    <li>認証情報・ファイル・権限はホスト機側に残ったまま。通信はセキュアな中継層を経由し、ホスト機がインターネットに直接さらされることはない</li>
+    <li>もともとはCodex専用・macOSホスト限定の試験的機能だったが、Windowsホストにも対応し、ChatGPTデスクトップアプリ全体を遠隔操作できるより汎用的な機能に発展</li>
   </ul>
-  <span class="kick">サンドボックス使い分け</span><span class="sno">29</span>
+  <span class="kick">Remote Connections</span><span class="sno">24</span>
 </div>
 
-<!-- 30 モデル階層を作業の性質で使い分ける -->
+<!-- 25 サンドボックス -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">04</span><h2>3. モデル階層を作業の性質で使い分ける</h2></div>
+  <div class="head-row"><span class="secno">02</span><h2>安全に・賢く使う（1）サンドボックス</h2></div>
+  <p style="font-size:16px;color:var(--ink);font-weight:600;margin-bottom:14px;">「どこまでAIに勝手にやらせるか」を細かく調整できる安全装置です。ローカル環境では、次の3段階と承認ポリシーを組み合わせて調整します。</p>
+  <table class="cmp"><thead><tr><th>モード</th><th>できること</th></tr></thead>
+    <tbody>
+    <tr><td>read-only</td><td>閲覧のみ</td></tr>
+    <tr><td>workspace-write（既定値）</td><td>プロジェクト内での読み書きと定型コマンドの実行</td></tr>
+    <tr><td>danger-full-access</td><td>制限のない実行</td></tr>
+    </tbody></table>
+  <p class="ghost">※ クラウドタスク側では、コード編集中のインターネットアクセスは既定でオフ。秘密情報はセットアップスクリプト実行中だけ復号され、エージェントがコードを書き始める前に消去されます</p>
+  <span class="kick">サンドボックス</span><span class="sno">25</span>
+</div>
+
+<!-- 26 モデル階層 -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <div class="head-row"><span class="secno">02</span><h2>安全に・賢く使う（2）モデル階層</h2></div>
+  <p style="font-size:16px;color:var(--ink);font-weight:600;margin-bottom:14px;">タスクの難しさとコストを両にらみで調整できるのがモデル階層です。現行のGPT-5.6ファミリーは3階層に分かれています。</p>
+  <table class="cmp"><thead><tr><th>モデル</th><th>位置づけ</th><th>クレジット目安（入力/出力・100万あたり）</th></tr></thead>
+    <tbody>
+    <tr><td>Sol</td><td>難しい案件・重要度の高いタスク向けの最上位</td><td>125 / 750</td></tr>
+    <tr><td>Terra</td><td>日常使いに向くバランス型</td><td>—</td></tr>
+    <tr><td>Luna</td><td>大量の定型タスクを高速・低コストでこなす</td><td>25 / 150</td></tr>
+    </tbody></table>
+  <p class="ghost">※ 推論の深さ（エフォート）もLow・Medium（既定）・High・Extra High・Max・Ultraから選べます。2026年4月からトークン消費量に連動する「クレジット」制の課金に切り替わっており、数字は公式レートカードに基づく目安です。正確な最新情報は公式サイトで確認してください</p>
+  <span class="kick">モデル階層</span><span class="sno">26</span>
+</div>
+
+<!-- 27 3章 overview -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <p class="eyebrow">疑問③のこたえ</p><h2 class="stitle">今日から何を設定すればいいか</h2>
+  <ul class="steps">
+    <li><span class="n">1</span>AGENTS.mdを自動生成する</li>
+    <li><span class="n">2</span>最初のMCPサーバーを繋いでみる</li>
+    <li><span class="n">3</span>スキルを試す・探す</li>
+    <li><span class="n">4</span>良いスキルを安全に探す</li>
+  </ul>
+  <p class="lead" style="margin-top:14px;">全体像が見えたところで、最後に実際に手を動かして設定する内容を見ていきます</p>
+  <span class="kick">3章の流れ</span><span class="sno">27</span>
+</div>
+
+<!-- 28 AGENTS.md自動生成 -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <div class="head-row"><span class="secno">03</span><h2>まず、AGENTS.mdを自動生成する</h2></div>
+  <div class="prompt"><span class="cm"># macOS/LinuxへCLIをインストール</span><br><span class="c">&gt;</span> curl -fsSL https://chatgpt.com/codex/install.sh | sh<br><br><span class="cm"># プロジェクトのフォルダでひな形を自動生成</span><br><span class="c">&gt;</span> /init</div>
+  <p class="ghost">ここに、自分たちのチームがいつも守ってほしいルールを書き足していくのが最初の一歩です</p>
+  <span class="kick">AGENTS.md生成</span><span class="sno">28</span>
+</div>
+
+<!-- 29 最初のMCPサーバーを繋ぐ -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <div class="head-row"><span class="secno">03</span><h2>最初のMCPサーバーを繋いでみる</h2></div>
+  <div class="prompt"><span class="cm"># 使いたい外部サービスを一発で追加</span><br><span class="c">&gt;</span> codex mcp add &lt;name&gt; [options] -- &lt;command&gt;</div>
+  <p style="font-size:17px;color:var(--ink);font-weight:600;margin-top:18px;">GitHub・Slack・Linearなど、普段の業務で使っているツールから繋いでみると、外部と繋ぐことの効果を実感しやすいはずです。</p>
+  <span class="kick">MCP接続</span><span class="sno">29</span>
+</div>
+
+<!-- 30 スキルを試す・探す -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <div class="head-row"><span class="secno">03</span><h2>スキルを試す・探す</h2></div>
+  <p style="font-size:17px;color:var(--ink);font-weight:600;margin-bottom:14px;">自分の業務に合わせたオリジナルのスキルをSKILL.mdとして自作するのが一番価値が大きい、という点は1章で説明した通りです。それでも他の人の知見を借りたいときは、Vercelが運営する<span class="hl">skills.sh</span>が使えます。</p>
   <ul class="checks">
-    <li>難易度が高く一発で正確さが求められる仕事にはSol</li>
-    <li>日常的な作業にはTerra</li>
-    <li>大量にこなす定型作業にはLuna</li>
+    <li>上位に並んでいるスキルの多くが、Vercel自身やAnthropic公式、Microsoftなど、実際にそのサービスを提供している企業自身が公開しているもの</li>
+    <li>どこの誰が作ったものかが分かりやすく、信頼性の面で安心しやすい</li>
+    <li>SKILL.mdはオープン標準なので、skills.sh上のスキルはCodexを含む対応ツールで幅広く使い回せる</li>
   </ul>
-  <p class="lead" style="margin-top:14px;">コストと精度のバランスを取ることで、組織全体としての運用コストを抑えながらAIエージェントの活用範囲を広げていけます</p>
-  <span class="kick">モデル階層の使い分け</span><span class="sno">30</span>
+  <span class="kick">スキルを探す</span><span class="sno">30</span>
 </div>
 
-<!-- 31 まとめ -->
+<!-- 31 良いスキルの安全な探し方 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <p class="eyebrow">まとめ</p><h2 class="stitle">Codexは<span class="hl">自律型のAIエージェント</span>へ姿を変えている</h2>
-  <ul class="checks" style="max-width:880px;">
-    <li>クラウドでの自動実行とスマホからの遠隔操作という、体感的にわかりやすい機能から触れてみる</li>
-    <li>慣れてきたらマルチエージェント編成やAGENTS.mdの階層設計、サンドボックスの安全設定へと理解を広げる</li>
-    <li>特定のツールに縛られない「SKILL.md」という共通言語を理解しておけば、組織としてAIエージェントを使いこなす土台がツールの垣根を越えて育っていきます</li>
+  <div class="head-row"><span class="secno">03</span><h2>良いスキルの安全な探し方</h2></div>
+  <ul class="checks">
+    <li>skills.shのように信頼できる出どころが分かりやすい場所を優先する</li>
+    <li>コミュニティ主導の第三者ディレクトリは誰でも公開できる場所である以上、脆弱性のあるものが紛れ込んでいる可能性はゼロではない</li>
+    <li>インストール数が多く、公式や有名な企業が出しているものほど安心して使いやすい、というのが共通する目安</li>
   </ul>
-  <span class="kick">まとめ</span><span class="sno">31</span>
+  <span class="kick">安全な探し方</span><span class="sno">31</span>
 </div>
 
-<!-- 32 CTA -->
+<!-- 32 今日からの使い方（悩み→こう頼む） -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <p class="eyebrow">4章</p><h2 class="stitle">今日からの使い方（悩み→こう頼む）</h2>
+  <ul class="map">
+    <li><span class="q">チーム共通ルールと個別ルールを分けたい</span><span class="ar">→</span><span class="a">チーム共通は上の階層、個別はより深い階層のAGENTS.mdに書く</span></li>
+    <li><span class="q">決まった作業を毎日・毎週自動でやってほしい</span><span class="ar">→</span><span class="a">Automationsでプロンプトとスケジュールをセット登録</span></li>
+    <li><span class="q">外出先でも作業の進み具合を確認したい</span><span class="ar">→</span><span class="a">Remote Connectionsでホスト機とスマホをペアリング</span></li>
+    <li><span class="q">複数の作業を同時に進めてほしい</span><span class="ar">→</span><span class="a">「並列でエージェントを立ち上げて進めて」と明示的に頼む</span></li>
+    <li><span class="q">PRレビューを毎回手動でやるのが大変</span><span class="ar">→</span><span class="a">設定で「Automatic reviews」をオンにする</span></li>
+    <li><span class="q">AIにどこまで任せていいか不安</span><span class="ar">→</span><span class="a">サンドボックスを read-only から始め、慣れたら workspace-write へ</span></li>
+  </ul>
+  <span class="kick">悩み→依頼</span><span class="sno">32</span>
+</div>
+
+<!-- 33 もう一歩進んだ使い方 -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <p class="eyebrow">5章</p><h2 class="stitle">もう一歩進んだ使い方</h2>
+  <div class="cols c3">
+    <div class="card center"><div class="pin">1</div><h3>AGENTS.mdの階層設計</h3><p>全社共通ルールはルートに、チーム・プロジェクト固有ルールはより深い階層に置く</p></div>
+    <div class="card center accent"><div class="pin">2</div><h3>サンドボックスの使い分け</h3><p>探索・調査は読み取り専用に、実際にコードを書かせる場面だけ読み書きを許可</p></div>
+    <div class="card center"><div class="pin">3</div><h3>モデル階層の使い分け</h3><p>難易度が高い仕事にはSol、日常作業にはTerra、大量の定型作業にはLuna</p></div>
+  </div>
+  <span class="kick">もう一歩</span><span class="sno">33</span>
+</div>
+
+<!-- 34 まとめ -->
+<div class="slide">
+  <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+  <p class="eyebrow">6章</p><h2 class="stitle">まとめ — <span class="hl">3つの疑問</span>を振り返る</h2>
+  <div class="cols c3">
+    <div class="card center"><h3>疑問①</h3><p>土台は、ルールを持ち込むAGENTS.md・知見を移植するSkills・外部と繋ぐMCPの3つ</p></div>
+    <div class="card center accent"><h3>疑問②</h3><p>その土台の上に、任せる範囲・仕上げの質・使える場所・安全に賢く使う、という4方向へ広がる拡張機能が乗った構造</p></div>
+    <div class="card center"><h3>疑問③</h3><p>AGENTS.mdの自動生成とMCP接続から触り、スキルはまず自作、他人の知見はskills.shを使えばいい</p></div>
+  </div>
+  <p class="lead" style="margin-top:16px;">この3段階で理解すれば、Codexは単なるコーディング補助ではなく、自分たちの組織専用のAIエージェントへと育っていきます</p>
+  <span class="kick">まとめ</span><span class="sno">34</span>
+</div>
+
+<!-- 35 CTA -->
 <div class="slide"><span class="coin" style="top:auto;left:auto;bottom:-42px;right:-36px;"></span>
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <h2 class="stitle">もっと詳しく知る</h2>
-  <p class="lead">Codexの神機能について、さらに詳しい解説はチャンネルの動画・概要欄でお伝えしています</p>
+  <h2 class="stitle">もっと学ぶ</h2>
+  <p class="lead">全文（README）と配布用の1枚まとめ資料は概要欄から</p>
   <span class="pill">チャンネル登録でもっと学ぶ</span>
-  <span class="kick">CTA</span><span class="sno">32</span>
+  <span class="kick">CTA</span><span class="sno">35</span>
 </div>
 
 <div class="nav">
   <button class="nav-btn" onclick="go(-1)">← 前へ</button>
-  <span class="counter" id="ctr">1 / 32</span>
+  <span class="counter" id="ctr">1 / 35</span>
   <button class="nav-btn" onclick="go(1)">次へ →</button>
 </div>
 <script>
